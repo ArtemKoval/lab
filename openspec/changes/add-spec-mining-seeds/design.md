@@ -27,11 +27,13 @@
    behavior**, and the behavior-named form where it aids the reader:
    the `apple` seed converts as `apple-fm`, because the surface lives
    at `apple/fm/`.
-4. **Spec-only change.** The deltas pin behavior the existing suites
-   already exercise: `tests/notebooks/` pins the notebook tests, the
-   setup completeness test pins the doctor contract, and the
-   spec-mining suite pins the tool. The apply phase carries no
-   implementation tasks.
+4. **Spec-only change.** The deltas pin behavior. Three suites
+   enforce three deltas: `tests/notebooks/` pins the notebook tests,
+   the setup completeness test pins the doctor contract, and the
+   spec-mining suite pins the tool. `tests/knights_notebook_run/`
+   partly enforces the runner delta. No suite enforces the `apple-fm`
+   delta. The archive records both facts as limitations. The apply
+   phase carries no implementation tasks.
 5. **The strict validator arbitrates the text.** The STE gate and
    `openspec validate --strict` pass on every artifact before the
    push.

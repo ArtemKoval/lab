@@ -15,13 +15,13 @@
 
 ## 2. Gates and merge
 
-- [ ] 2.1 `openspec validate add-spec-mining-seeds --type change
+- [x] 2.1 `openspec validate add-spec-mining-seeds --type change
   --strict` passes.
-- [ ] 2.2 `tools/spec_ste_check` passes on every artifact of this
+- [x] 2.2 `tools/spec_ste_check` passes on every artifact of this
   change.
-- [ ] 2.3 The bridge regen runs after the last spec edit.
-- [ ] 2.4 The root suite passes in the worktree. The environmental
+- [x] 2.3 The bridge regen runs after the last spec edit.
+- [x] 2.4 The root suite passes in the worktree. The environmental
   failures the memory notes record, counted at run time, do not count
   against this change.
-- [ ] 2.5 The configs seed records its skip in the proposal, and the
+- [x] 2.5 The configs seed records its skip in the proposal, and the
   spec-references comment repeats it.
