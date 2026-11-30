@@ -48,6 +48,8 @@ tree on 2026-11-27. Confidence: observed. The surfaces are the
 - `spec-mining`: the delta adds five requirements to the existing
   spec. The archive sync consolidates the duplicate subject pairs the
   additive sync would leave, so one requirement per subject stays.
+  The consolidation drops three duplicate delta scenario names, so a
+  later drift scan reports this change as drift by design.
 
 ## Impact
 
