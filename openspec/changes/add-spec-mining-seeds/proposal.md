@@ -50,10 +50,13 @@ None.
 - `openspec/specs/` gains five new capability directories through the
   archive sync of this change.
 - No production code changes: the change is spec-only, so the apply
-  phase carries no implementation tasks and the enforcing coverage is
-  the existing suites that already pin these surfaces
-  (`tests/notebooks/`, the setup completeness test, the spec-mining
-  suite).
+  phase carries no implementation tasks. The enforcing suites pin
+  three of the five surfaces: `tests/notebooks/` pins the notebooks
+  surface, the setup completeness test pins the project-setup
+  surface, and the spec-mining suite pins the spec-mining surface.
+  `tests/knights_notebook_run/` partly pins the runner surface. The
+  `apple-fm` delta carries no automated coverage. The archive records
+  the limitation.
 - `openspec/eval_manifest.json` changes through the bridge regen.
 - The diff touches no protected gate path, so the pull request needs
   no `gate-integrity: acknowledged` line.
