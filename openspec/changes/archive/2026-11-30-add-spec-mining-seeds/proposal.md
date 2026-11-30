@@ -37,18 +37,24 @@ tree on 2026-11-27. Confidence: observed. The surfaces are the
 
 ### New Capabilities
 
-- `apple-fm`, `knights-notebook-run`, `notebooks`, `project-setup`,
-  and `spec-mining`, one new capability per seed, with the
-  requirements above.
+- `apple-fm`, `knights-notebook-run`, `notebooks`, and
+  `project-setup`, one new capability per seed, with the requirements
+  above. The archive corrects the seed classification: the archive
+  run of this change found the `spec-mining` capability spec already
+  in `openspec/specs/`, so `spec-mining` converts as a modification.
 
 ### Modified Capabilities
 
-None.
+- `spec-mining`: the delta adds five requirements to the existing
+  spec. The archive sync consolidates the duplicate subject pairs the
+  additive sync would leave, so one requirement per subject stays.
+  The consolidation drops three duplicate delta scenario names, so a
+  later drift scan reports this change as drift by design.
 
 ## Impact
 
-- `openspec/specs/` gains five new capability directories through the
-  archive sync of this change.
+- `openspec/specs/` gains four new capability directories and one
+  update through the archive sync of this change.
 - No production code changes: the change is spec-only, so the apply
   phase carries no implementation tasks. The enforcing suites pin
   three of the five surfaces: `tests/notebooks/` pins the notebooks

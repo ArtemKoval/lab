@@ -17,7 +17,8 @@
    surfaces can honestly pin. `configs/wezterm` configures a terminal,
    but no suite exercises it and no scenario is testable today, so its
    conversion records a skip on that basis, not a spec. The other
-   five surfaces carry real behavior the suites already exercise.
+   five surfaces carry real behavior. Decision 4 names the enforcing
+   suites per surface, and the `apple-fm` surface carries none.
 2. **One change, five deltas.** The skill's flow names one candidate
    per propose, picked with the user. Issue 265 aggregates the six,
    and the loop carries one change per issue. The gate reviews the
