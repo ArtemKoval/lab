@@ -1,7 +1,10 @@
 # apple-fm Specification
 
 ## Purpose
-TBD - created by archiving change add-spec-mining-seeds. Update Purpose after archive.
+
+The apple-fm capability pins the simple_game build contract. The build
+drives the model through a step ledger, gates each step, and repairs
+one failed gate pass before it escalates.
 
 ## Requirements
 

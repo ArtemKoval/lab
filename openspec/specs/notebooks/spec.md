@@ -1,7 +1,10 @@
 # notebooks Specification
 
 ## Purpose
-TBD - created by archiving change add-spec-mining-seeds. Update Purpose after archive.
+
+The notebooks capability pins the notebook tests. The tests read each
+notebook as JSON and run its cells against hermetic stubs with the
+standard library.
 
 ## Requirements
 

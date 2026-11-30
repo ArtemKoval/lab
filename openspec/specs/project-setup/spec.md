@@ -1,7 +1,10 @@
 # project-setup Specification
 
 ## Purpose
-TBD - created by archiving change add-spec-mining-seeds. Update Purpose after archive.
+
+The project-setup capability pins the clean-clone setup. The registry
+names the units, the interview examines the clone, and the doctor and
+the installer keep the units complete.
 
 ## Requirements
 

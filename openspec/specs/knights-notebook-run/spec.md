@@ -1,7 +1,10 @@
 # knights-notebook-run Specification
 
 ## Purpose
-TBD - created by archiving change add-spec-mining-seeds. Update Purpose after archive.
+
+The knights-notebook-run capability pins the notebook runner. One run
+writes the executed copy beside the clean source, goes through the
+environment shim, and installs the packages the notebook needs.
 
 ## Requirements
 
