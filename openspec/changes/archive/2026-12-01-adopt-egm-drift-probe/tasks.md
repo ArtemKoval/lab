@@ -33,7 +33,7 @@
 - [x] 5.2 `tools/spec_ste_check` passes on every artifact of this
   change and on the probe note.
 - [x] 5.3 The bridge regen runs after the last spec edit.
-- [ ] 5.4 The root suite passes in the worktree. The environmental
+- [x] 5.4 The root suite passes in the worktree. The environmental
   failures the memory notes record, counted at run time, do not count
   against this change.
-- [ ] 5.5 The implementation PR merges.
+- [x] 5.5 The implementation PR merges.
