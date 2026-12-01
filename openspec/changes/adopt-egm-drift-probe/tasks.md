@@ -2,8 +2,9 @@
 
 ## 1. The trust audit
 
-- [x] 1.1 Fetch the 8 skill files and the 10 persona files at tag
-  v0.1.1 upstream into one isolated directory.
+- [x] 1.1 Fetch the skill files (the tag ships 7, not the 8 the
+  report names) and the 10 persona files at tag v0.1.1 upstream into
+  one isolated directory.
 - [x] 1.2 Read every pinned file and record the audit result in the
   probe note.
 

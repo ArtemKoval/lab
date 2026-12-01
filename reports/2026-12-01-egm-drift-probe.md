@@ -73,11 +73,13 @@ file. The raw report stays out of the committed tree.
 ## Prediction outcome
 
 The report records P1 as: the probe over `peak-hours-gate` returns no
-drift or only nit-level findings. The outcome refutes the strong form:
-one true missing-feature divergence exists in the youngest capability.
-This supports P2, which predicts at least one true divergence across
-the ten oldest capabilities. The keep-or-port decision of follow-up 3
-stays with the operator, and the evidence here grounds it.
+drift or only nit-level findings. The refutation rests on the finding
+class: the missing-feature divergence sits above the nit level, so the
+outcome escapes P1 only under that classification. The outcome
+supports P2, which predicts at least one true divergence across the
+ten oldest capabilities. P2 itself stays untested here. The
+keep-or-port decision of follow-up 3 stays with the operator, and the
+evidence here grounds it.
 
 ## Limitations
 
