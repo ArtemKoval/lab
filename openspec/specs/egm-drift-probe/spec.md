@@ -5,8 +5,8 @@
 The egm-drift-probe capability pins the protocol that tests the EGM
 drift-report skill against one house capability folder. The audit
 precedes the install, the sweep runs outside the peak window, every
-finding verifies against the tree, and the STE note carries the
-verdict and the wall time.
+finding verifies against the tree, the STE note carries the verdict
+and the wall time, and the raw sweep report stays out of the tree.
 
 ## Requirements
 
