@@ -1,0 +1,32 @@
+{
+  "supplychain": {
+    "queue": {
+      "words": ["Cases queue", "Order total"],
+      "layout": [
+        "the queue table renders every row without clipped or overlapping text",
+        "the page carries no raw engine word such as payout, claim, or policy on a visible label"
+      ]
+    },
+    "case": {
+      "words": ["Fulfillment Agreement", "Received at", "Order lines"],
+      "layout": [
+        "the case page renders the order lines, the agreement card, and the decision panel without clipped or overlapping text",
+        "the page carries no raw engine word such as payout, claim, or policy on a visible label"
+      ]
+    },
+    "scoreboard": {
+      "words": ["Signed in", "Fulfillment Clerk"],
+      "layout": [
+        "the scoreboard renders its tables without clipped or overlapping text",
+        "the page carries no raw engine word such as payout, claim, or policy on a visible label"
+      ]
+    },
+    "settings": {
+      "words": ["Approval limit"],
+      "layout": [
+        "the settings form renders its fields without clipped or overlapping text",
+        "the page carries no raw engine word such as payout, claim, or policy on a visible label"
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+source:
+  system: Harborline fulfillment operations
+  owner: Head of Fulfillment
+  reviewed: "2026-12-03"
+
+terms:
+  - term: order release
+    definition: >
+      One request to move a customer order into allocation. The engine
+      calls it a case.
+  - term: fulfillment agreement
+    definition: >
+      The agreement between Harborline and one customer, with its tier,
+      its release cap, its region, and its services. The engine calls it a
+      contract.
+  - term: release value
+    definition: >
+      The dollars the desk releases in one release, after the value
+      already released and the tier cap. The engine calls it an award.
+  - term: fulfillment clerk
+    definition: >
+      The Harborline employee who takes an order release and decides it.
+      The engine calls this person a worker.
+  - term: fulfillment lead
+    definition: >
+      The desk worker who signs off releases over the limit and resolves
+      referred orders.
+  - term: funnel
+    definition: >
+      The five stages of an order: received, allocation, pick, ship,
+      deliver. The desk decision moves an order from received to
+      allocation.
+  - term: stocked line
+    definition: >
+      An order line with free stock at the desk. Only stocked lines ride a
+      release.
+  - term: backorder
+    definition: >
+      An order line without free stock. The warehouse backorder queue owns
+      it after the desk names it.
+  - term: expedite
+    definition: >
+      A rush request on an order. Only the priority and network tiers
+      carry the service.
+  - term: SKU code
+    definition: >
+      The catalog code of one product, such as HL-RTP-214. Every order
+      line names its SKU code.

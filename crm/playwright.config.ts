@@ -16,15 +16,18 @@ import { WORKERS, TEST_PASSWORD } from "./e2e/workers";
 // pack's specs out. The default run stays on insurance.
 const LIBRARY = process.env.CRM_DOMAIN === "library";
 const GARAGE = process.env.CRM_DOMAIN === "garage";
+const SUPPLYCHAIN = process.env.CRM_DOMAIN === "supplychain";
 const INSURANCE_SPECS =
   /e2e\/(agent|configuration|copilot|improvement|pages|run|scoreboard|send_back|settings|starts|tour)\.spec\.ts/;
 const FLOW_SPECS: Record<string, RegExp> = {
   library: /e2e\/(library_flow|wiki_flow)\.spec\.ts/,
   garage: /e2e\/garage_flow\.spec\.ts/,
+  supplychain: /e2e\/(supplychain_flow|vision)\.spec\.ts/,
 };
 function activePack(): string {
   if (LIBRARY) return "library";
   if (GARAGE) return "garage";
+  if (SUPPLYCHAIN) return "supplychain";
   return "insurance";
 }
 function packSpecIgnore(): RegExp {
@@ -39,6 +42,7 @@ const testIgnore = packSpecIgnore();
 const PACK_ENV: Record<string, string> = {};
 if (LIBRARY) PACK_ENV.CRM_DOMAIN = "library";
 if (GARAGE) PACK_ENV.CRM_DOMAIN = "garage";
+if (SUPPLYCHAIN) PACK_ENV.CRM_DOMAIN = "supplychain";
 
 // The tests run their own backend and dashboard, on their own ports and
 // database, so they never touch the servers started by `npm run dev`. Every

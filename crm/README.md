@@ -6,9 +6,11 @@ signs off large awards, and then the engine pays them. The packs under
 `crm/domains/` hold the words, the rules, and the seed data of each domain:
 `insurance/` (a fictional travel insurer), `helpdesk/` (FastFix IT support),
 `opsdemo/` (Nimbus OpsDesk), `library/` (Northgate Public Library, whose
-loan desk works loan requests against the membership rules), and `garage/`
+loan desk works loan requests against the membership rules), `garage/`
 (AutoFix Vehicle Repair, whose repair desk routes jobs to garages and
-authorizes the repair against the service agreement rules). The
+authorizes the repair against the service agreement rules), and
+`supplychain/` (Harborline Outfitters, whose fulfillment desk releases
+customer orders into allocation against the fulfillment terms). The
 `crm-onboard-domain` skill onboards a new domain from a free-form
 description. `CRM_DOMAIN` names the active pack; the default is insurance.
 
@@ -89,6 +91,8 @@ decision. Put a key in `.env` to work real cases.
 npm run check   # ruff, pyright, pytest, prettier, eslint, tsc, vitest, e2e
 CRM_DOMAIN=library npx playwright test   # the loan desk flow on the library pack
 CRM_DOMAIN=garage npx playwright test    # the repair desk flow on the garage pack
+CRM_DOMAIN=supplychain npx playwright test   # the fulfillment desk flow on the supplychain pack
+CRM_VISION_E2E=1 CRM_DOMAIN=supplychain npx playwright test   # the pack flow plus the vision lane, with ZAI_API_KEY set
 uv run python validate.py library        # the pack validator, from crm/
 uv run python smoke.py library           # the pack smoke run, from crm/
 ```
@@ -109,6 +113,7 @@ API, so they need no model either.
 | `domains/insurance/` | The first domain pack |
 | `domains/library/` | The Northgate Public Library loan desk pack |
 | `domains/garage/` | The AutoFix Vehicle Repair repair desk pack |
+| `domains/supplychain/` | The Harborline Outfitters fulfillment desk pack |
 | `domains/loader.py` | The one seam between the engine and the packs |
 | `docs/` | The product documents |
 | `port/` | The upstream port tool |

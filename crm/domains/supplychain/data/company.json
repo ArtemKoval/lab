@@ -1,0 +1,16 @@
+{
+ "name": "Harborline Outfitters",
+ "currency": "USD",
+ "award_approval_limit": 5000.0,
+ "release_cap_standard": 4000.0,
+ "release_cap_priority": 8000.0,
+ "release_cap_network": 12000.0,
+ "served_regions": [
+  "Seattle Metro",
+  "Puget Sound",
+  "Olympic Coast",
+  "Cascade East"
+ ],
+ "wording_version": "2026.1",
+ "manual_version": "2026.1"
+}

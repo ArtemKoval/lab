@@ -1,0 +1,48 @@
+source:
+  system: The Harborline product catalog
+  owner: Merchandising Operations
+  reviewed: "2026-12-03"
+
+topics:
+  - topic: SKU catalog
+    description: >
+      The curated catalog of the fulfillment desk, with each product's
+      SKU code, goods class, unit price in dollars, and free stock today.
+    facts:
+      - "HL-RTP-214 Ridgeline 2P tent, class tents, 1800.00 per unit, 4 free."
+      - "HL-RTP-220 Cascade 3P tent, class tents, 1800.00 per unit, 3 free."
+      - "HL-RTP-231 Basecamp 4P tent, class tents, 1200.00 per unit, 5 free."
+      - "HL-RTP-248 Dome 2P tent, class tents, 950.00 per unit, 6 free."
+      - "HL-SLB-118 Alpine -20 sleeping bag, class sleeping_bags, 600.00 per unit, 8 free."
+      - "HL-SLB-122 Trailhead 20 sleeping bag, class sleeping_bags, 240.00 per unit, 10 free."
+      - "HL-PCK-305 Summit expedition pack, class packs, 2350.00 per unit, 5 free."
+      - "HL-PCK-310 Ridgeline day pack, class packs, 180.00 per unit, 12 free."
+      - "HL-BTS-163 Down booties, class boots, 100.00 per unit, 9 free."
+      - "HL-BTS-171 Ridge hiking boot, class boots, 320.00 per unit, 7 free."
+      - "HL-JCK-152 Storm shell jacket, class shells, 490.00 per unit, 6 free."
+      - "HL-JCK-158 Rainier rain shell, class shells, 260.00 per unit, 8 free."
+      - "HL-KYK-410 Whitewater kayak, class kayaks, 1200.00 per unit, 6 free."
+      - "HL-KYK-415 Sea touring kayak, class kayaks, 1650.00 per unit, 2 free."
+      - "HL-PDL-420 Carbon paddle, class paddles, 340.00 per unit, 6 free."
+      - "HL-ROP-201 Glacier rope, class ropes, 1350.00 per unit, 3 free."
+      - "HL-ROP-205 Utility cord, class ropes, 90.00 per unit, 15 free."
+      - "HL-CMP-208 Crampon set, class accessories, 620.00 per unit, 0 free."
+      - "HL-POL-171 Trail running poles, class poles, 600.00 per unit, 4 free."
+      - "HL-POL-175 Carbon trek poles, class poles, 220.00 per unit, 9 free."
+      - "HL-STV-181 Basecamp stove, class stoves, 380.00 per unit, 5 free."
+      - "HL-STV-185 Pocket stove, class stoves, 95.00 per unit, 14 free."
+      - "HL-FLT-191 Field water filter, class filters, 130.00 per unit, 11 free."
+      - "HL-LMP-195 Summit headlamp, class lamps, 110.00 per unit, 12 free."
+      - "HL-LMP-198 Camp lantern, class lamps, 85.00 per unit, 10 free."
+      - "HL-TRP-244 Vestibule tarp, class accessories, 950.00 per unit, 3 free."
+      - "HL-ACC-251 Camp chair, class accessories, 150.00 per unit, 8 free."
+      - "HL-ACC-255 Dry bag set, class accessories, 75.00 per unit, 16 free."
+      - "HL-ACC-258 Camp table, class accessories, 210.00 per unit, 5 free."
+      - "HL-RAT-301 Expedition ration case, class rations, 840.00 per unit, 6 free."
+
+  - topic: ship-to regions
+    description: The regions the fulfillment desk serves, and how the agreements carry them.
+    facts:
+      - "The desk serves Seattle Metro, Puget Sound, Olympic Coast, and Cascade East."
+      - "Every fulfillment agreement names the region of the customer's address."
+      - "An order ships only inside its agreement region, and an outside ship-to declines."

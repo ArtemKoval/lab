@@ -1,0 +1,16 @@
+[
+ {
+  "worker_id": "FUL-01",
+  "name": "Marta Kessler",
+  "role": "Fulfillment Clerk",
+  "email": "marta.kessler@harborline.example",
+  "can_approve_over_limit": false
+ },
+ {
+  "worker_id": "FUL-02",
+  "name": "Devin Okafor",
+  "role": "Fulfillment Lead",
+  "email": "devin.okafor@harborline.example",
+  "can_approve_over_limit": true
+ }
+]

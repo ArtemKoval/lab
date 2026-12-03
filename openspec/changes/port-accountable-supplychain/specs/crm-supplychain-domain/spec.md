@@ -70,7 +70,7 @@ the release value.
 - **THEN** the award is 8000, and one step names the cap of the tier
 
 #### Scenario: A request under prior releases floors at zero
-- **GIVEN** a request with stocked lines that total 1400, and `paid_by_others` at 1400
+- **GIVEN** a request with stocked lines that total 1200, and `paid_by_others` at 1400
 - **WHEN** `work_out_award` computes the release value
 - **THEN** the award is 0, and one step names the floor
 

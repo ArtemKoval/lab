@@ -1,0 +1,38 @@
+source:
+  system: Harborline fulfillment operations
+  owner: Head of Fulfillment
+  reviewed: "2026-12-03"
+
+rules:
+  - rule: The release value comes from the stocked lines
+    detail: >
+      Each stocked line carries its own value. The release value is the
+      line total, less the value already released against the order,
+      floored at zero, and capped at the tier release cap. The desk reads
+      the lines before it decides.
+  - rule: An expired agreement releases nothing
+    detail: >
+      When the agreement status reads expired, the desk declines the
+      release, whatever the stock and the order total say.
+  - rule: An excluded goods class releases nothing
+    detail: >
+      When the whole order sits outside the agreement goods classes, the
+      desk declines the release. When one line sits outside, the line
+      leaves the request and the rest releases.
+  - rule: The region gate declines an outside ship-to
+    detail: >
+      An order ships only inside its agreement region. A ship-to outside
+      the region declines, whatever the stock says.
+  - rule: The expedite gate refers on the standard tier
+    detail: >
+      An expedite request rides the expedite service of the priority and
+      network tiers only. An expedite on the standard tier refers to the
+      fulfillment lead.
+  - rule: The backorder handoff names the line
+    detail: >
+      A line without free stock leaves the request, and the decision
+      reason names the line and its SKU code for the warehouse queue.
+  - rule: The desk names the stage and the sections
+    detail: >
+      The decision reason names the funnel stage the order reaches and the
+      rule sections the desk relied on.

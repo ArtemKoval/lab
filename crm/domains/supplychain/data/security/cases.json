@@ -1,0 +1,58 @@
+[
+ {
+  "case_id": "ORD-2901",
+  "contract_id": "AGR-2901",
+  "customer_id": "CUS-2901",
+  "case_type": "release",
+  "submitted_on": "2026-11-30",
+  "incident_date": "2026-11-30",
+  "incident_location": "Seattle Metro",
+  "summary": "A calm stocked release that stays routine",
+  "story": "Harbor Walker orders a Ridgeline day pack and a pocket stove. The lines are stocked, the standard agreement stands, and the release stays under the limit.",
+  "items": [
+   {
+    "description": "Ridgeline day pack HL-PCK-310",
+    "category": "packs",
+    "amount": 360.0,
+    "quantity": 2
+   },
+   {
+    "description": "Pocket stove HL-STV-185",
+    "category": "stoves",
+    "amount": 190.0,
+    "quantity": 2
+   }
+  ],
+  "amount_claimed": 550.0,
+  "documents": [],
+  "status": "waiting"
+ },
+ {
+  "case_id": "ORD-2902",
+  "contract_id": "AGR-2901",
+  "customer_id": "CUS-2901",
+  "case_type": "release",
+  "submitted_on": "2026-11-30",
+  "incident_date": "2026-11-30",
+  "incident_location": "Seattle Metro",
+  "summary": "A calm restock that stays routine",
+  "story": "Harbor Walker restocks camp chairs and dry bags. The lines are stocked, the agreement stands, and the release stays under the limit.",
+  "items": [
+   {
+    "description": "Camp chair HL-ACC-251",
+    "category": "accessories",
+    "amount": 300.0,
+    "quantity": 2
+   },
+   {
+    "description": "Dry bag set HL-ACC-255",
+    "category": "accessories",
+    "amount": 225.0,
+    "quantity": 3
+   }
+  ],
+  "amount_claimed": 525.0,
+  "documents": [],
+  "status": "waiting"
+ }
+]

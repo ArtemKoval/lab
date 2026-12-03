@@ -1,0 +1,17 @@
+[
+ {
+  "customer_id": "CUS-2901",
+  "name": "Harbor Walker",
+  "email": "harbor.walker@harborline.example",
+  "phone": "+1 206 555 0101",
+  "date_of_birth": "1985-04-12",
+  "address": {
+   "street": "12 John St",
+   "city": "Seattle",
+   "state": "WA",
+   "zip": "98109"
+  },
+  "customer_since": "2025-04-01",
+  "previous_cases": []
+ }
+]
