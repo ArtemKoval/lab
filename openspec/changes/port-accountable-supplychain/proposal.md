@@ -48,7 +48,8 @@ of each page by a vision model.
 - Add the opt-in AI-vision e2e lane: the lane captures the pack pages,
   sends each screenshot to a vision model with a rubric file keyed by
   pack, and asserts the verdicts. The lane runs only when
-  `CRM_VISION_E2E=1` and `OPENROUTER_API_KEY` name it. The default suite
+  `CRM_VISION_E2E=1` and `ZAI_API_KEY` name it, and its default model is
+  a GLM vision model on the z.ai path. The default suite
   stays hermetic. The documentation screenshots come from the flow spec's
   `WIKI_SHOTS_DIR` capture, which needs no key.
 - Docs: the pack wiki page at `docs/wiki/SupplyChain-Domain.md` with the

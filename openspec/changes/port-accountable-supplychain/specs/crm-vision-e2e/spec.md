@@ -11,7 +11,7 @@ hermetic with no network call and no model call.
 
 ### Requirement: The lane stays out of the default run
 The vision lane SHALL run only when `CRM_VISION_E2E` is `1` and
-`OPENROUTER_API_KEY` names a key. Without either value, every vision test
+`ZAI_API_KEY` names a key. Without either value, every vision test
 SHALL skip, and the suite SHALL make no network call and no model call.
 The lane SHALL ship in the supplychain branch of the playwright config,
 beside the pack flow spec. The default run SHALL collect no vision test.
@@ -27,7 +27,7 @@ beside the pack flow spec. The default run SHALL collect no vision test.
 - **THEN** no vision test is in the collected set
 
 #### Scenario: The lane skips without a key
-- **GIVEN** `CRM_VISION_E2E` at `1`, and `OPENROUTER_API_KEY` unset
+- **GIVEN** `CRM_VISION_E2E` at `1`, and `ZAI_API_KEY` unset
 - **WHEN** the supplychain e2e run finishes
 - **THEN** every vision test reports a skip
 
@@ -73,9 +73,10 @@ results folder of the e2e run, a path the repository ignores.
 - **THEN** the report file sits in the results folder, and `git status` lists no report file
 
 ### Requirement: The model pin and the call budget
-The lane SHALL name its vision model in one place, with an environment
-override. The lane SHALL pin the largest token count per call, and SHALL
-make one call per page per run, four calls in total.
+The lane SHALL name the z.ai endpoint and its vision model in one place,
+with environment overrides. The default model SHALL be a GLM vision model
+on the z.ai path. The lane SHALL pin the largest token count per call,
+and SHALL make one call per page per run, four calls in total.
 
 #### Scenario: The lane makes one call per page
 - **GIVEN** a vision lane run over the four pages

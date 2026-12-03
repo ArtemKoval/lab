@@ -42,9 +42,10 @@
   fulfillment lead, open the queue, open one order release, and pin the
   pack words.
 - [ ] 2.3 Write `crm/e2e/vision.spec.ts` and `crm/e2e/vision_rubric.json`:
-  the gated lane with the four captures, one call per page, the JSON
-  verdicts, the report in the results folder, and the model pin with the
-  `VISION_MODEL` override.
+  the gated lane with the four captures, one call per page over the z.ai
+  endpoint with `ZAI_API_KEY`, the JSON verdicts, the report in the
+  results folder, and the endpoint and model pins with the `VISION_MODEL`
+  override.
 - [ ] 2.4 Confirm the vision report path sits in the ignored results
   folder. Name a new ignore entry only when it does not.
 

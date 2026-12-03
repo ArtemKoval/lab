@@ -30,8 +30,9 @@ workers-file Impact line.
   `backorder`.
 - Accepted: the docs screenshots come from the flow spec's
   `WIKI_SHOTS_DIR` capture, with no key.
-- Rejected: the second key surface. The suite already wires
-  `OPENROUTER_API_KEY`, and one key surface stays.
+- Rejected: the second key surface, and one key surface stays. The
+  operator later named it: `ZAI_API_KEY` on the z.ai path, so the final
+  artifacts carry that key.
 - Rejected: the workers-file edit. The file reads the pack seed
   generically, and the reviewer verified it.
 

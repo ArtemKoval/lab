@@ -132,12 +132,14 @@ arrow crosses into the engine core.
   Alternative queue scale: more orders would not add a rule to prove.
 - **The vision lane is e2e tooling beside the flow spec.** New files:
   `crm/e2e/vision.spec.ts` and `crm/e2e/vision_rubric.json`. The lane runs
-  only with `CRM_VISION_E2E=1` and a key in `OPENROUTER_API_KEY`, and skips
+  only with `CRM_VISION_E2E=1` and a key in `ZAI_API_KEY`, and skips
   otherwise. It captures the queue, one order release, the scoreboard, and
   the settings into the e2e results folder, makes one call per page, reads
   a JSON verdict, fails on a failed verdict, and writes one report beside
-  the captures. The model pin sits in one place with the `VISION_MODEL`
-  override, and the token budget is pinned. The docs screenshots do not
+  the captures. The endpoint and the model pin sit in one place with the
+  `VISION_MODEL` override, on the z.ai path the lab already holds a key
+  for, and the default model is a GLM vision model, with the exact id
+  pinned after one verified call. The token budget is pinned. The docs screenshots do not
   ride the lane: the flow spec captures them through its
   `WIKI_SHOTS_DIR` mode, with no key and no model call, in the
   `wiki_flow.spec.ts` pattern. Alternative rejected: a
