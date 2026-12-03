@@ -62,15 +62,15 @@
 
 ## 4. The gates
 
-- [ ] 4.1 Run `uv run python validate.py supplychain` and
+- [x] 4.1 Run `uv run python validate.py supplychain` and
   `uv run python smoke.py supplychain` from `crm/`, both at exit 0.
-- [ ] 4.2 Run the pack tests, the crm suite, and the root suite, all
+- [x] 4.2 Run the pack tests, the crm suite, and the root suite, all
   green.
-- [ ] 4.3 Run the ordinary gates: 100 percent line and branch coverage of
+- [x] 4.3 Run the ordinary gates: 100 percent line and branch coverage of
   `rules.py`, `protocol.py`, and the pack tests, complexity at 10 or
   less, mutation with no survivors on `rules.py` and `protocol.py`,
   crapper, and dryer.
-- [ ] 4.4 Run the e2e supplychain lane green. Run the vision lane with a
+- [x] 4.4 Run the e2e supplychain lane green. Run the vision lane with a
   key when one exists, and record the skip when it does not.
 - [ ] 4.5 Run `openspec validate port-accountable-supplychain --type
   change --strict` before the archive.
