@@ -35,29 +35,29 @@
 
 ## 2. The e2e lanes
 
-- [ ] 2.1 Extend `crm/playwright.config.ts` with the supplychain branch in
+- [x] 2.1 Extend `crm/playwright.config.ts` with the supplychain branch in
   the garage pattern: the variable passthrough, the ignore sets, and the
   worker storage state.
-- [ ] 2.2 Write `crm/e2e/supplychain_flow.spec.ts`: sign in as the
+- [x] 2.2 Write `crm/e2e/supplychain_flow.spec.ts`: sign in as the
   fulfillment lead, open the queue, open one order release, and pin the
   pack words.
-- [ ] 2.3 Write `crm/e2e/vision.spec.ts` and `crm/e2e/vision_rubric.json`:
+- [x] 2.3 Write `crm/e2e/vision.spec.ts` and `crm/e2e/vision_rubric.json`:
   the gated lane with the four captures, one call per page over the z.ai
   endpoint with `ZAI_API_KEY`, the JSON verdicts, the report in the
   results folder, and the endpoint and model pins with the `VISION_MODEL`
   override.
-- [ ] 2.4 Confirm the vision report path sits in the ignored results
+- [x] 2.4 Confirm the vision report path sits in the ignored results
   folder. Name a new ignore entry only when it does not.
 
 ## 3. The docs
 
-- [ ] 3.1 Write `docs/wiki/SupplyChain-Domain.md`: the mapping table, the
+- [x] 3.1 Write `docs/wiki/SupplyChain-Domain.md`: the mapping table, the
   rules, the flow of one order, the screenshots, and the try-it commands.
-- [ ] 3.2 Capture the screenshots into
+- [x] 3.2 Capture the screenshots into
   `crm/docs/screenshots/supplychain/` through the flow spec's
   `WIKI_SHOTS_DIR` capture, and extend `docs/wiki/Screenshots.md` with the
   supplychain walk.
-- [ ] 3.3 Add the pack rows to `CLAUDE.md`, `crm/README.md`, and
+- [x] 3.3 Add the pack rows to `CLAUDE.md`, `crm/README.md`, and
   `.claude/skills/crm-app/SKILL.md`.
 
 ## 4. The gates
