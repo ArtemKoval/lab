@@ -15,21 +15,23 @@ from domains.supplychain import rules
 
 def resolve(case: dict, config: dict, request: AwardRequest) -> Award:
     """Work the release value for one order out through the pack's rules."""
-    args = case["contract"], config["plans"], request, config["approval_limit"]
-    return rules.work_out_award(*args)
+    return rules.work_out_award(
+        contract=case["contract"],
+        plans=config["plans"],
+        request=request,
+        approval_limit=config["approval_limit"],
+    )
 
 
 def gate(outcome: dict, config: dict) -> bool:
     """Say whether an outcome's release needs the fulfillment lead."""
-    return rules.needs_sign_off(outcome["award"], config["approval_limit"])
+    award, limit = outcome["award"], config["approval_limit"]
+    return rules.needs_sign_off(award, limit)
 
 
 def execute(case: dict, outcome: dict) -> dict:
     """Give the release record from the outcome. The engine writes it."""
-    return {
-        "case_id": case["record"]["case_id"],
-        "amount": outcome["award"],
-    }
+    return {"case_id": case["record"]["case_id"], "amount": outcome["award"]}
 
 
 def summarize(outcome: dict) -> str:

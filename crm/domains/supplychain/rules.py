@@ -50,8 +50,7 @@ def floor_at_zero(calculation: list[CalculationStep], total: float) -> float:
         calculation.append(
             step("Floor at zero, the released value passes the lines", -total)
         )
-        total = 0.0
-    return total
+    return max(total, 0.0)
 
 
 def cap_at_release_cap(calculation: list[CalculationStep], total: float, plan) -> float:
@@ -64,8 +63,7 @@ def cap_at_release_cap(calculation: list[CalculationStep], total: float, plan) -
                 plan.release_cap - total,
             )
         )
-        total = plan.release_cap
-    return total
+    return min(total, plan.release_cap)
 
 
 def work_out_award(
