@@ -94,7 +94,7 @@
   "over_approval_limit": false,
   "worker_id": "FUL-01",
   "decided_on": "2026-11-30",
-  "reason": "The agreement expired in the spring, so the terms release nothing, whatever the stock and the order total say. The desk declines and names the expiry rule.",
+  "reason": "The agreement expired at its January renewal, so the terms release nothing, whatever the stock and the order total say. The desk declines and names the expiry rule.",
   "reference": "Fulfillment terms, section 1; manual, section 5",
   "calculation": [],
   "difficulty": "routine",

@@ -43,6 +43,7 @@ def test_the_manifest_declares_the_pack():
     assert manifest["outcomes"] == {"release": "resolve"}
     assert manifest["effects"]["release"]["gated"] is True
     assert manifest["settings"]["award_approval_limit"] == 5000.0
+    assert manifest["resolutions"] == ["approve", "decline", "refer"]
     assert manifest["documents"] == ["wording", "manual"]
     assert set(manifest["seed"]) == {
         "cases",
@@ -134,9 +135,40 @@ def test_the_eval_set_covers_the_decision_shapes():
     )
 
 
+def _catalog():
+    import re
+
+    import yaml
+
+    reference = yaml.safe_load(
+        (PACK_DIR / "context" / "reference_data.yaml").read_text()
+    )
+    topics = {topic["topic"]: topic for topic in reference["topics"]}
+    catalog = {}
+    for fact in topics["SKU catalog"]["facts"]:
+        code = re.search(r"HL-[A-Z]{3}-\d{3}", fact)
+        free = re.search(r"(\d+) free", fact)
+        assert code and free, fact
+        catalog[code.group(0)] = int(free.group(1))
+    return catalog
+
+
+def _tier_classes():
+    import yaml
+
+    plans_doc = yaml.safe_load((PACK_DIR / "context" / "plans.yaml").read_text())
+    return {plan["plan"]: set(plan["goods_classes"]) for plan in plans_doc["plans"]}
+
+
+def _sku_of(item):
+    import re
+
+    return re.search(r"HL-[A-Z]{3}-\d{3}", item["description"]).group(0)
+
+
 def test_an_approval_award_matches_the_rules_value():
-    """The rules reproduce every pinned approval from its recorded line
-    steps, with the recorded subtraction."""
+    """The rules reproduce every pinned approval over the stocked subset of
+    the case items, derived from the catalog stock and the tier classes."""
     from types import SimpleNamespace
 
     from domains.supplychain import rules
@@ -153,30 +185,39 @@ def test_an_approval_award_matches_the_rules_value():
         deductible_applies_to=[],
         add_ons=[],
     )
+    catalog = _catalog()
+    classes = _tier_classes()
+    cases = {record["case_id"]: record for record in _records("cases")}
     agreements = {record["contract_id"]: record for record in _records("contracts")}
     for record in _evals("decisions"):
         if record["decision"] != "approve":
             continue
-        case = {"contract": SimpleNamespace(plan=agreements[_plan_of(record)]["plan"])}
+        case = cases[record["case_id"]]
+        tier = classes[agreements[case["contract_id"]]["plan"]]
+        stocked = [
+            item
+            for item in case["items"]
+            if catalog[_sku_of(item)] > 0 and item["category"] in tier
+        ]
+        left_out = [item for item in case["items"] if item not in stocked]
+        assert not left_out or record["case_id"] == "ORD-2008", (
+            record["case_id"],
+            left_out,
+        )
         lines = [
-            SimpleNamespace(description=step["step"], amount=step["amount"])
-            for step in record["calculation"]
-            if step["step"].startswith("Stocked line")
+            SimpleNamespace(description=item["description"], amount=item["amount"])
+            for item in stocked
         ]
         released = -sum(
             step["amount"]
             for step in record["calculation"]
             if step["amount"] < 0 and "release cap" not in step["step"]
         )
+        contract = SimpleNamespace(plan=agreements[case["contract_id"]]["plan"])
         request = SimpleNamespace(benefit="order", paid_by_others=released, lines=lines)
-        award = rules.work_out_award(case["contract"], plans, request, 5000.0)
+        award = rules.work_out_award(contract, plans, request, 5000.0)
         assert award.award == record["award"], record["case_id"]
         assert award.needs_sign_off == record["over_approval_limit"], record["case_id"]
-
-
-def _plan_of(record):
-    case = next(c for c in _records("cases") if c["case_id"] == record["case_id"])
-    return case["contract_id"]
 
 
 def test_the_instructions_name_served_tools_only():
@@ -297,6 +338,21 @@ def test_the_contract_signatures_match_the_engine_contract():
         "metric": ["payload"],
     }.items():
         assert list(inspect.signature(getattr(protocol, name)).parameters) == parameters
+
+
+def test_the_taught_line_builds_the_engine_models():
+    from backend.models import AwardRequest, Line
+
+    line = Line(
+        description="Ridgeline 2P tent HL-RTP-214",
+        amount=1800.0,
+        quantity=1,
+        kind="item",
+        nights=0,
+        hours=0,
+    )
+    request = AwardRequest(benefit="order", lines=[line], paid_by_others=0)
+    assert request.lines[0].kind == "item"
 
 
 def test_the_pack_tests_read_the_security_seed():

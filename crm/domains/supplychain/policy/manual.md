@@ -57,6 +57,8 @@ stage after that.
 3. A ship-to outside the agreement's region declines the release.
 4. An expedite request on the `standard` tier refers to the fulfillment
    lead.
+5. When the value already released carries the whole order, the remainder
+   floors at zero, nothing releases, and the release declines.
 
 ## 6. The escalation
 

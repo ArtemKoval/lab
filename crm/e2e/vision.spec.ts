@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { WORKERS } from "./workers";
 
 // The AI-vision lane: captures the pack pages and grades each screenshot
 // against a rubric with a vision model on the z.ai path. The lane runs
@@ -32,6 +33,8 @@ const RUBRIC: Record<string, Record<string, RubricSection> | undefined> =
   >;
 
 const report: { page: string; pass: boolean; findings: string[] }[] = [];
+
+test.use({ storageState: WORKERS.marta.storage });
 
 // eslint-disable-next-line playwright/no-skipped-test
 test.skip(

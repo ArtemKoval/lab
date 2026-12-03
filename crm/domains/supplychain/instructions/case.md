@@ -59,6 +59,8 @@ expired, the release declines and no request goes in.
 3. A ship-to outside the agreement's region declines the release.
 4. An expedite request on the `standard` tier refers to the fulfillment
    lead.
+5. When the value already released carries the whole order, the remainder
+   floors at zero, nothing releases, and the release declines.
 
 ## The three decisions
 
@@ -72,7 +74,8 @@ expired, the release declines and no request goes in.
   nothing.
 - `decline` when the agreement has expired, or the whole order sits
   outside the tier's goods classes, or the ship-to sits outside the
-  region. Record the decision with the rule section the terms carry.
+  region, or the remainder after the earlier releases floors at zero.
+  Record the decision with the rule section the terms carry.
 - `refer` when an expedite request rides a standard agreement. Record the
   decision, and name the gate in the reason. The referral is the only road
   to the fulfillment lead besides the sign-off hold.

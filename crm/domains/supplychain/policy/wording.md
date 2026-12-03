@@ -40,9 +40,10 @@ desk goes to the backorder queue, and no release carries it.
 
 The desk releases goods of these classes: tents, sleeping bags, packs,
 boots, shells, paddles, ropes, poles, stoves, filters, lamps, and
-accessories. The desk does not release perishable rations. A ration line
-releases only when the agreement carries the cold-chain service, and an
-agreement without it excludes the class whole.
+accessories. The `network` tier adds kayaks. The desk does not release
+perishable rations. A ration line releases only when the agreement
+carries the cold-chain service, and an agreement without it excludes the
+class whole.
 
 ## 4. The ship-to regions
 

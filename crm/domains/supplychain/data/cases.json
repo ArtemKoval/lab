@@ -108,7 +108,7 @@
   "incident_date": "2026-11-30",
   "incident_location": "Olympic Coast",
   "summary": "Camp kitchen restock on an agreement that expired in the spring",
-  "story": "Elise Brandt's restock order carries a Basecamp stove and camp chairs. Her standard agreement expired in the spring, so the terms release nothing, whatever the stock says. The desk declines and names the expired section.",
+  "story": "Elise Brandt's restock order carries a Basecamp stove and camp chairs. Her standard agreement expired at its January renewal, so the terms release nothing, whatever the stock says. The desk declines and names the expired section.",
   "items": [
    {
     "description": "Basecamp stove HL-STV-181",
@@ -119,11 +119,11 @@
    {
     "description": "Camp chair HL-ACC-251",
     "category": "accessories",
-    "amount": 850.0,
+    "amount": 900.0,
     "quantity": 6
    }
   ],
-  "amount_claimed": 2750.0,
+  "amount_claimed": 2800.0,
   "documents": [],
   "status": "waiting"
  },
