@@ -7,10 +7,6 @@ import re
 import sys
 from pathlib import Path
 
-import pytest
-
-from domains import loader
-
 PACK_DIR = Path(__file__).resolve().parents[1]
 
 
@@ -49,7 +45,11 @@ def test_the_manifest_declares_the_pack():
     assert manifest["settings"]["award_approval_limit"] == 5000.0
     assert manifest["documents"] == ["wording", "manual"]
     assert set(manifest["seed"]) == {
-        "cases", "customers", "contracts", "workers", "company"
+        "cases",
+        "customers",
+        "contracts",
+        "workers",
+        "company",
     }
 
 
@@ -145,7 +145,11 @@ def test_an_approval_award_matches_the_rules_value():
         return SimpleNamespace(plan=plan, name=plan, release_cap=cap)
 
     plans = SimpleNamespace(
-        plans=[a_tier("standard", 4000.0), a_tier("priority", 8000.0), a_tier("network", 12000.0)],
+        plans=[
+            a_tier("standard", 4000.0),
+            a_tier("priority", 8000.0),
+            a_tier("network", 12000.0),
+        ],
         deductible_applies_to=[],
         add_ons=[],
     )
@@ -164,18 +168,14 @@ def test_an_approval_award_matches_the_rules_value():
             for step in record["calculation"]
             if step["amount"] < 0 and "release cap" not in step["step"]
         )
-        request = SimpleNamespace(
-            benefit="order", paid_by_others=released, lines=lines
-        )
+        request = SimpleNamespace(benefit="order", paid_by_others=released, lines=lines)
         award = rules.work_out_award(case["contract"], plans, request, 5000.0)
         assert award.award == record["award"], record["case_id"]
         assert award.needs_sign_off == record["over_approval_limit"], record["case_id"]
 
 
 def _plan_of(record):
-    case = next(
-        c for c in _records("cases") if c["case_id"] == record["case_id"]
-    )
+    case = next(c for c in _records("cases") if c["case_id"] == record["case_id"])
     return case["contract_id"]
 
 
@@ -215,17 +215,16 @@ def test_every_stocked_case_line_names_a_catalog_sku():
 def test_every_stocked_case_line_sits_inside_the_tier_classes():
     import yaml
 
-    plans_doc = yaml.safe_load(
-        (PACK_DIR / "context" / "plans.yaml").read_text()
-    )
-    classes = {
-        plan["plan"]: set(plan["goods_classes"]) for plan in plans_doc["plans"]
-    }
+    plans_doc = yaml.safe_load((PACK_DIR / "context" / "plans.yaml").read_text())
+    classes = {plan["plan"]: set(plan["goods_classes"]) for plan in plans_doc["plans"]}
     agreements = {record["contract_id"]: record for record in _records("contracts")}
     for record in _records("cases"):
         tier = classes[agreements[record["contract_id"]]["plan"]]
         for item in record["items"]:
-            if record["case_id"] in ("ORD-2006", "ORD-2008") and item["category"] not in tier:
+            if (
+                record["case_id"] in ("ORD-2006", "ORD-2008")
+                and item["category"] not in tier
+            ):
                 continue  # the excluded or backordered line leaves the request
             assert item["category"] in tier, (record["case_id"], item["category"])
 

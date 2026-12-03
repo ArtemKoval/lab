@@ -34,8 +34,12 @@ def a_request(amounts):
         paid_by_others=0,
         lines=[
             SimpleNamespace(
-                description="Order line", amount=amount, quantity=1,
-                kind="item", nights=0, hours=0,
+                description="Order line",
+                amount=amount,
+                quantity=1,
+                kind="item",
+                nights=0,
+                hours=0,
             )
             for amount in amounts
         ],
@@ -57,9 +61,7 @@ def test_gate_asks_the_sign_off_question():
 
 
 def test_execute_names_the_case_and_the_amount():
-    record = protocol.execute(
-        {"record": {"case_id": "ORD-2001"}}, {"award": 3000.0}
-    )
+    record = protocol.execute({"record": {"case_id": "ORD-2001"}}, {"award": 3000.0})
     assert record == {"case_id": "ORD-2001", "amount": 3000.0}
 
 

@@ -76,10 +76,10 @@ def test_the_eval_set_covers_the_decision_shapes():
     shapes = {record["decision"] for record in decisions}
     assert {"approve", "decline", "refer"} <= shapes
     over_limit = [record for record in decisions if record["over_approval_limit"]]
-    assert over_limit and all(
-        record["decision"] == "approve" for record in over_limit
-    )
+    assert over_limit
+    assert all(record["decision"] == "approve" for record in over_limit)
     refer = [record for record in decisions if record["decision"] == "refer"]
-    assert refer and all(record["award"] == 0.0 for record in refer)
+    assert refer
+    assert all(record["award"] == 0.0 for record in refer)
     declines = [record for record in decisions if record["decision"] == "decline"]
     assert len(declines) >= 2  # the expired agreement and the goods gate

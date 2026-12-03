@@ -34,7 +34,11 @@ def tier(plan, cap):
 
 
 PLANS = SimpleNamespace(
-    plans=[tier("standard", 4000.0), tier("priority", 8000.0), tier("network", 12000.0)],
+    plans=[
+        tier("standard", 4000.0),
+        tier("priority", 8000.0),
+        tier("network", 12000.0),
+    ],
     deductible_applies_to=[],
     add_ons=[],
 )
@@ -60,7 +64,10 @@ def test_a_stocked_release_sums_the_lines():
 
 def test_an_order_with_prior_releases_nets_the_remainder():
     award = rules.work_out_award(
-        an_agreement("standard"), PLANS, a_request([1800.0, 1200.0], released=1200.0), 5000.0
+        an_agreement("standard"),
+        PLANS,
+        a_request([1800.0, 1200.0], released=1200.0),
+        5000.0,
     )
     assert award.award == 1800.0
     steps = steps_of(award)

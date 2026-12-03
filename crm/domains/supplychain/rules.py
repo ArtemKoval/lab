@@ -21,12 +21,9 @@ def step(description: str, amount: float) -> CalculationStep:
     return CalculationStep(step=description, amount=round(amount, 2))
 
 
-def line_total(request: AwardRequest) -> float:
-    """Add the stocked line values up over the request lines."""
-    return sum(line.amount for line in request.lines)
-
-
-def sum_stocked_lines(calculation: list[CalculationStep], request: AwardRequest) -> float:
+def sum_stocked_lines(
+    calculation: list[CalculationStep], request: AwardRequest
+) -> float:
     """Record each stocked line, and return the line total."""
     total = 0.0
     for line in request.lines:
@@ -50,7 +47,9 @@ def subtract_released(
 def floor_at_zero(calculation: list[CalculationStep], total: float) -> float:
     """Floor the total at zero when the released value passes the lines."""
     if total < 0:
-        calculation.append(step("Floor at zero, the released value passes the lines", -total))
+        calculation.append(
+            step("Floor at zero, the released value passes the lines", -total)
+        )
         total = 0.0
     return total
 
