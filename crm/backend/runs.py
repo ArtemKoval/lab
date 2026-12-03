@@ -111,12 +111,23 @@ def find_run(db: Connection, run_id: str) -> Run:
     )
 
 
+def _run_row_checked(db, run_id, stop, message, code) -> RowMapping:
+    """Return the run's row, or raise the HTTP error the guard names."""
+    row = run_row(db, run_id)
+    if stop(row):
+        raise HTTPException(code, message.format(run_id=run_id))
+    return row
+
+
 def running_run(db: Connection, run_id: str) -> RowMapping:
     """Return a run's row if it is still running, or raise a 404 or a 409."""
-    row = run_row(db, run_id)
-    if row["status"] != RunStatus.RUNNING:
-        raise HTTPException(409, NOT_RUNNING.format(run_id=run_id))
-    return row
+    return _run_row_checked(
+        db,
+        run_id,
+        lambda row: row["status"] != RunStatus.RUNNING,
+        NOT_RUNNING,
+        409,
+    )
 
 
 def summarize(rows: list[RowMapping]) -> DispatchSummary:
@@ -316,10 +327,13 @@ def mark_finished(db: Connection, run_id: str, summary: dict[str, Any] | None) -
 
 def evaluation_row(db: Connection, run_id: str) -> RowMapping:
     """Return an evaluation's row, or raise a 404 when the run is a dispatch."""
-    row = run_row(db, run_id)
-    if row["kind"] == RunKind.DISPATCH:
-        raise HTTPException(404, RUN_NOT_FOUND.format(run_id=run_id))
-    return row
+    return _run_row_checked(
+        db,
+        run_id,
+        lambda row: row["kind"] == RunKind.DISPATCH,
+        RUN_NOT_FOUND,
+        404,
+    )
 
 
 def worker_explanations(
