@@ -1,0 +1,98 @@
+[
+ {
+  "contract_id": "AGR-2001",
+  "customer_id": "CUS-2001",
+  "plan": "standard",
+  "add_ons": [],
+  "purchased_on": "2024-03-01",
+  "sold_through": "Harborline Web Store",
+  "trip": {
+   "destination": "Seattle Metro",
+   "departs_on": "2024-03-01",
+   "returns_on": "2024-03-15",
+   "trip_cost": 1850.0
+  },
+  "travelers": [],
+  "status": "active"
+ },
+ {
+  "contract_id": "AGR-2002",
+  "customer_id": "CUS-2002",
+  "plan": "standard",
+  "add_ons": [],
+  "purchased_on": "2024-06-15",
+  "sold_through": "Harborline Web Store",
+  "trip": {
+   "destination": "Puget Sound",
+   "departs_on": "2024-06-15",
+   "returns_on": "2024-06-28",
+   "trip_cost": 3000.0
+  },
+  "travelers": [],
+  "status": "active"
+ },
+ {
+  "contract_id": "AGR-2003",
+  "customer_id": "CUS-2003",
+  "plan": "priority",
+  "add_ons": [],
+  "purchased_on": "2023-11-02",
+  "sold_through": "Harborline Web Store",
+  "trip": {
+   "destination": "Seattle Metro",
+   "departs_on": "2023-11-02",
+   "returns_on": "2023-11-14",
+   "trip_cost": 2400.0
+  },
+  "travelers": [],
+  "status": "active"
+ },
+ {
+  "contract_id": "AGR-2004",
+  "customer_id": "CUS-2004",
+  "plan": "network",
+  "add_ons": [],
+  "purchased_on": "2023-05-20",
+  "sold_through": "Harborline Web Store",
+  "trip": {
+   "destination": "Cascade East",
+   "departs_on": "2023-05-20",
+   "returns_on": "2023-06-05",
+   "trip_cost": 7200.0
+  },
+  "travelers": [],
+  "status": "active"
+ },
+ {
+  "contract_id": "AGR-2005",
+  "customer_id": "CUS-2005",
+  "plan": "standard",
+  "add_ons": [],
+  "purchased_on": "2024-01-10",
+  "sold_through": "Harborline Web Store",
+  "trip": {
+   "destination": "Olympic Coast",
+   "departs_on": "2024-01-10",
+   "returns_on": "2024-01-24",
+   "trip_cost": 1180.0
+  },
+  "travelers": [],
+  "status": "expired"
+ },
+ {
+  "contract_id": "AGR-2006",
+  "customer_id": "CUS-2006",
+  "plan": "priority",
+  "add_ons": [],
+  "purchased_on": "2025-02-28",
+  "sold_through": "Harborline Web Store",
+  "trip": {
+   "destination": "Seattle Metro",
+   "departs_on": "2025-02-28",
+   "returns_on": "2025-03-12",
+   "trip_cost": 950.0
+  },
+  "travelers": [],
+  "status": "active"
+ }
+]

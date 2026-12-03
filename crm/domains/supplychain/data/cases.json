@@ -1,0 +1,202 @@
+[
+ {
+  "case_id": "ORD-2001",
+  "contract_id": "AGR-2001",
+  "customer_id": "CUS-2001",
+  "case_type": "release",
+  "submitted_on": "2026-11-30",
+  "incident_date": "2026-11-30",
+  "incident_location": "Seattle Metro",
+  "summary": "Ridgeline tent and Alpine sleeping bags for a Cascade trip; all lines stocked",
+  "story": "Casey Lundberg orders a Ridgeline 2P tent and two Alpine -20 sleeping bags for a spring trip. The desk holds free stock for every line, so the whole order releases in one pass. The agreement is a standard tier in good standing in Seattle Metro.",
+  "items": [
+   {
+    "description": "Ridgeline 2P tent HL-RTP-214",
+    "category": "tents",
+    "amount": 1800.0,
+    "quantity": 1
+   },
+   {
+    "description": "Alpine -20 sleeping bag HL-SLB-118",
+    "category": "sleeping_bags",
+    "amount": 1200.0,
+    "quantity": 2
+   }
+  ],
+  "amount_claimed": 3000.0,
+  "documents": [],
+  "status": "waiting"
+ },
+ {
+  "case_id": "ORD-2002",
+  "contract_id": "AGR-2002",
+  "customer_id": "CUS-2002",
+  "case_type": "release",
+  "submitted_on": "2026-11-30",
+  "incident_date": "2026-11-30",
+  "incident_location": "Puget Sound",
+  "summary": "Tent pair for a Puget Sound order; the sleeping section released yesterday",
+  "story": "Rowan Ito's order carries a Cascade 3P tent and a Basecamp 4P tent. The desk released the sleeping section of this same order yesterday at 1200 dollars, so the desk subtracts that value before the cap. The agreement is a standard tier in good standing in Puget Sound.",
+  "items": [
+   {
+    "description": "Cascade 3P tent HL-RTP-220",
+    "category": "tents",
+    "amount": 1800.0,
+    "quantity": 1
+   },
+   {
+    "description": "Basecamp 4P tent HL-RTP-231",
+    "category": "tents",
+    "amount": 1200.0,
+    "quantity": 1
+   }
+  ],
+  "amount_claimed": 3000.0,
+  "documents": [],
+  "status": "waiting"
+ },
+ {
+  "case_id": "ORD-2003",
+  "contract_id": "AGR-2003",
+  "customer_id": "CUS-2003",
+  "case_type": "release",
+  "submitted_on": "2026-11-30",
+  "incident_date": "2026-11-30",
+  "incident_location": "Seattle Metro",
+  "summary": "Summit expedition packs for a guiding team; the line runs past the tier cap",
+  "story": "Maren Kolbeck orders four Summit expedition packs for her guiding team, at 9400 dollars for the line. The pack total runs past the priority tier release cap of 8000 dollars, so the release caps there and waits for the fulfillment lead's sign-off. The agreement is a priority tier in good standing.",
+  "items": [
+   {
+    "description": "Summit expedition pack HL-PCK-305",
+    "category": "packs",
+    "amount": 9400.0,
+    "quantity": 4
+   }
+  ],
+  "amount_claimed": 9400.0,
+  "documents": [],
+  "status": "waiting"
+ },
+ {
+  "case_id": "ORD-2004",
+  "contract_id": "AGR-2004",
+  "customer_id": "CUS-2004",
+  "case_type": "release",
+  "submitted_on": "2026-11-30",
+  "incident_date": "2026-11-30",
+  "incident_location": "Cascade East",
+  "summary": "Whitewater kayak fleet for a guide service; the release runs over the limit",
+  "story": "Teo Salazar orders six Whitewater kayaks for his guide service, at 7200 dollars. The network tier caps a release at 12000 dollars, so the whole line releases, and the value rides over the 5000 dollar sign-off limit to the fulfillment lead. The agreement is a network tier in good standing.",
+  "items": [
+   {
+    "description": "Whitewater kayak HL-KYK-410",
+    "category": "kayaks",
+    "amount": 7200.0,
+    "quantity": 6
+   }
+  ],
+  "amount_claimed": 7200.0,
+  "documents": [],
+  "status": "waiting"
+ },
+ {
+  "case_id": "ORD-2005",
+  "contract_id": "AGR-2005",
+  "customer_id": "CUS-2005",
+  "case_type": "release",
+  "submitted_on": "2026-11-30",
+  "incident_date": "2026-11-30",
+  "incident_location": "Olympic Coast",
+  "summary": "Camp kitchen restock on an agreement that expired in the spring",
+  "story": "Elise Brandt's restock order carries a Basecamp stove and camp chairs. Her standard agreement expired in the spring, so the terms release nothing, whatever the stock says. The desk declines and names the expired section.",
+  "items": [
+   {
+    "description": "Basecamp stove HL-STV-181",
+    "category": "stoves",
+    "amount": 1900.0,
+    "quantity": 5
+   },
+   {
+    "description": "Camp chair HL-ACC-251",
+    "category": "accessories",
+    "amount": 850.0,
+    "quantity": 6
+   }
+  ],
+  "amount_claimed": 2750.0,
+  "documents": [],
+  "status": "waiting"
+ },
+ {
+  "case_id": "ORD-2006",
+  "contract_id": "AGR-2006",
+  "customer_id": "CUS-2006",
+  "case_type": "release",
+  "submitted_on": "2026-11-30",
+  "incident_date": "2026-11-30",
+  "incident_location": "Seattle Metro",
+  "summary": "Expedition ration cases on an agreement without the cold-chain service",
+  "story": "Petra Njoku's order carries two expedition ration cases. Rations sit outside every tier's goods classes, and her priority agreement carries no cold-chain service, so the exclusion is whole and the release declines.",
+  "items": [
+   {
+    "description": "Expedition ration case HL-RAT-301",
+    "category": "rations",
+    "amount": 1680.0,
+    "quantity": 2
+   }
+  ],
+  "amount_claimed": 1680.0,
+  "documents": [],
+  "status": "waiting"
+ },
+ {
+  "case_id": "ORD-2007",
+  "contract_id": "AGR-2001",
+  "customer_id": "CUS-2001",
+  "case_type": "expedite",
+  "submitted_on": "2026-11-30",
+  "incident_date": "2026-11-30",
+  "incident_location": "Seattle Metro",
+  "summary": "Rush request on storm shells under a standard agreement",
+  "story": "Casey Lundberg marks a storm shell order as an expedite rush before a climb. The expedite service rides the priority and network tiers only, and her standard agreement carries no expedite service, so the desk refers the request to the fulfillment lead.",
+  "items": [
+   {
+    "description": "Storm shell jacket HL-JCK-152",
+    "category": "shells",
+    "amount": 2450.0,
+    "quantity": 5
+   }
+  ],
+  "amount_claimed": 2450.0,
+  "documents": [],
+  "status": "waiting"
+ },
+ {
+  "case_id": "ORD-2008",
+  "contract_id": "AGR-2003",
+  "customer_id": "CUS-2003",
+  "case_type": "backorder",
+  "submitted_on": "2026-11-30",
+  "incident_date": "2026-11-30",
+  "incident_location": "Seattle Metro",
+  "summary": "Glacier rope in stock; the crampon set sits on backorder",
+  "story": "Maren Kolbeck's order pairs a Glacier rope with a crampon set. The rope is stocked, and the crampon set holds no free stock, so the set goes to the warehouse backorder queue and the desk releases the rope. The agreement is a priority tier in good standing.",
+  "items": [
+   {
+    "description": "Glacier rope HL-ROP-201",
+    "category": "ropes",
+    "amount": 1350.0,
+    "quantity": 1
+   },
+   {
+    "description": "Crampon set HL-CMP-208",
+    "category": "accessories",
+    "amount": 620.0,
+    "quantity": 1
+   }
+  ],
+  "amount_claimed": 1970.0,
+  "documents": [],
+  "status": "waiting"
+ }
+]

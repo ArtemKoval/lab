@@ -1,0 +1,112 @@
+[
+ {
+  "customer_id": "CUS-2001",
+  "name": "Casey Lundberg",
+  "email": "casey.lundberg@harborline.example",
+  "phone": "+1 206 555 0101",
+  "date_of_birth": "1985-04-12",
+  "address": {
+   "street": "414 Wallingford Ave N",
+   "city": "Seattle",
+   "state": "WA",
+   "zip": "98103"
+  },
+  "customer_since": "2024-03-01",
+  "previous_cases": [
+   {
+    "case_id": "ORD-1955",
+    "filed_on": "2026-10-12",
+    "incident_date": "2026-10-11",
+    "case_type": "release",
+    "summary": "Standard release of camp kitchen gear",
+    "outcome": "approved",
+    "amount_paid": 640.0
+   }
+  ]
+ },
+ {
+  "customer_id": "CUS-2002",
+  "name": "Rowan Ito",
+  "email": "rowan.ito@harborline.example",
+  "phone": "+1 206 555 0102",
+  "date_of_birth": "1985-04-12",
+  "address": {
+   "street": "88 Pacific Ave",
+   "city": "Bremerton",
+   "state": "WA",
+   "zip": "98337"
+  },
+  "customer_since": "2024-06-15",
+  "previous_cases": []
+ },
+ {
+  "customer_id": "CUS-2003",
+  "name": "Maren Kolbeck",
+  "email": "maren.kolbeck@harborline.example",
+  "phone": "+1 206 555 0103",
+  "date_of_birth": "1985-04-12",
+  "address": {
+   "street": "231 Ballard Ave NW",
+   "city": "Seattle",
+   "state": "WA",
+   "zip": "98117"
+  },
+  "customer_since": "2023-11-02",
+  "previous_cases": [
+   {
+    "case_id": "ORD-1902",
+    "filed_on": "2026-09-03",
+    "incident_date": "2026-09-02",
+    "case_type": "release",
+    "summary": "Priority release of guide rope stock",
+    "outcome": "approved",
+    "amount_paid": 2700.0
+   }
+  ]
+ },
+ {
+  "customer_id": "CUS-2004",
+  "name": "Teo Salazar",
+  "email": "teo.salazar@harborline.example",
+  "phone": "+1 206 555 0104",
+  "date_of_birth": "1985-04-12",
+  "address": {
+   "street": "9 Front St",
+   "city": "Leavenworth",
+   "state": "WA",
+   "zip": "98826"
+  },
+  "customer_since": "2023-05-20",
+  "previous_cases": []
+ },
+ {
+  "customer_id": "CUS-2005",
+  "name": "Elise Brandt",
+  "email": "elise.brandt@harborline.example",
+  "phone": "+1 206 555 0105",
+  "date_of_birth": "1985-04-12",
+  "address": {
+   "street": "77 Forks Ave",
+   "city": "Forks",
+   "state": "WA",
+   "zip": "98331"
+  },
+  "customer_since": "2024-01-10",
+  "previous_cases": []
+ },
+ {
+  "customer_id": "CUS-2006",
+  "name": "Petra Njoku",
+  "email": "petra.njoku@harborline.example",
+  "phone": "+1 206 555 0106",
+  "date_of_birth": "1985-04-12",
+  "address": {
+   "street": "512 E Pine St",
+   "city": "Seattle",
+   "state": "WA",
+   "zip": "98122"
+  },
+  "customer_since": "2025-02-28",
+  "previous_cases": []
+ }
+]

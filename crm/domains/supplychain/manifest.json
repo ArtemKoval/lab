@@ -1,0 +1,135 @@
+{
+  "name": "supplychain",
+  "display_name": "Harborline Outfitters",
+  "engine_api": 2,
+  "rules": "rules",
+  "protocol": "protocol",
+  "settings": {
+    "award_approval_limit": 5000.0
+  },
+  "resolutions": [
+    "approve",
+    "decline",
+    "refer"
+  ],
+  "outcomes": {
+    "release": "resolve"
+  },
+  "config": {
+    "award_approval_limit": "The largest order release issued without the fulfillment lead's sign-off"
+  },
+  "effects": {
+    "release": {
+      "outcome": "release",
+      "gated": true
+    }
+  },
+  "documents": [
+    "wording",
+    "manual"
+  ],
+  "seed": {
+    "cases": "cases.json",
+    "customers": "customers.json",
+    "contracts": "contracts.json",
+    "workers": "workers.json",
+    "company": "company.json"
+  },
+  "vocabulary": {
+    "labels": {
+      "queue.col.claimed": "Order total",
+      "dispatch.col.award": "Release value",
+      "case.lead.entry": "{customer_name}'s order release",
+      "case.incident": "Received at",
+      "case.amount_claimed": "Order total",
+      "items.title": "Order lines",
+      "history.filed": "placed",
+      "history.paid": "released",
+      "hold.gateway_refused": "The gateway refused the payment of {award}, so it waits for the fulfillment lead's sign-off.",
+      "hold.over_limit": "The release of {award} is over the approval limit and waits for the fulfillment lead's sign-off.",
+      "decision.calculation_caption": "How the release value was worked out",
+      "decision.award_label": "Release value",
+      "decision.manual_version": "Fulfillment rules version {version}",
+      "not_allowed.text": "Only the fulfillment lead can {action}. {worker} can't.",
+      "steps.sent_back_note": "Desk note",
+      "decision.approve": "Released",
+      "measure.straight_through": "Without sign-off",
+      "case.worker_col": "Desk worker",
+      "case.same_grounds_col": "Same rule",
+      "scoreboard.lead": "How the case agent scores against our desk workers' decisions.",
+      "settings.lead": "The release sign-off limit and the rules for improving the case agent.",
+      "settings.group_approval_lead": "Releases over the limit wait for the fulfillment lead's sign-off. A new limit applies to later decisions only.",
+      "improvement.rounds_empty": "No rounds yet. Starting a round has the improver read the latest results and propose a change to the case agent for the fulfillment lead to approve.",
+      "card.kind.customers": "Customers and fulfillment agreements",
+      "copilot.suggest.wording": "What do the fulfillment terms say about ration packs?",
+      "outcome.paid": "Signed off and released",
+      "outcome.may_have_paid": "The Copilot stopped while signing off, so its page says whether the order was released.",
+      "copilot.greeting.lead": "Ask me about the queue, an order or the fulfillment terms, or have me do the work. I work as you, so I can see and do what you can.",
+      "confirm.title.waiting": "Sign off this release?",
+      "confirm.sign_off_pay": "Sign off and release",
+      "resolution.issue": "Release the order",
+      "resolution.decline": "Decline the release",
+      "resolution.amount": "Amount",
+      "resolution.reason": "The lead's reason",
+      "desk.approve": "Release the order",
+      "desk.decline": "Decline the release",
+      "desk.refer": "Refer to the fulfillment lead",
+      "desk.reason": "Why the desk decides so",
+      "desk.sections": "The rule sections relied on",
+      "desk.sections.default": "Fulfillment terms 2, 3 and 6"
+    },
+    "contract": {
+      "title": "Fulfillment Agreement",
+      "rows": [
+        {
+          "label": "Agreement",
+          "field": "contract_id",
+          "format": "text"
+        },
+        {
+          "label": "Tier",
+          "field": "plan",
+          "format": "text"
+        },
+        {
+          "label": "Ship-to region",
+          "field": "trip.destination",
+          "format": "text"
+        },
+        {
+          "label": "Ordered on",
+          "field": "trip.departs_on",
+          "format": "date"
+        },
+        {
+          "label": "Promised delivery",
+          "field": "trip.returns_on",
+          "format": "date"
+        },
+        {
+          "label": "Order value",
+          "field": "trip.trip_cost",
+          "format": "money"
+        },
+        {
+          "label": "Member since",
+          "field": "purchased_on",
+          "format": "date"
+        },
+        {
+          "label": "Desk",
+          "field": "sold_through",
+          "format": "text"
+        }
+      ]
+    },
+    "award_format": "money",
+    "messages": {
+      "over_limit": "A release over {limit} needs the fulfillment lead's sign-off",
+      "contract_not_found": "Fulfillment agreement {contract_id} not found",
+      "senior": "Only the fulfillment lead can {action}. {worker} can't.",
+      "cant_sign_off": "{name} can't sign off releases over the approval limit"
+    },
+    "benefit": "order"
+  }
+}

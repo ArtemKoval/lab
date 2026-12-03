@@ -1,0 +1,147 @@
+[
+ {
+  "case_id": "ORD-2001",
+  "decision": "approve",
+  "award": 3000.0,
+  "over_approval_limit": false,
+  "worker_id": "FUL-01",
+  "decided_on": "2026-11-30",
+  "reason": "Both lines are stocked inside the standard tier's classes, and the agreement stands in Seattle Metro. The order total is 3000 dollars, under the 4000 dollar release cap and the 5000 dollar sign-off limit, so the order moves to allocation.",
+  "reference": "Fulfillment terms, sections 2, 3 and 6; manual, sections 2 and 5",
+  "calculation": [
+   {
+    "step": "Stocked line, Ridgeline 2P tent HL-RTP-214",
+    "amount": 1800.0
+   },
+   {
+    "step": "Stocked line, Alpine -20 sleeping bag HL-SLB-118",
+    "amount": 1200.0
+   }
+  ],
+  "difficulty": "routine",
+  "tiny": false
+ },
+ {
+  "case_id": "ORD-2002",
+  "decision": "approve",
+  "award": 1800.0,
+  "over_approval_limit": false,
+  "worker_id": "FUL-01",
+  "decided_on": "2026-11-30",
+  "reason": "Both tent lines are stocked and inside the standard tier's classes. The desk released the sleeping section of this order yesterday at 1200 dollars, so the release value is the line total less that amount: 1800 dollars, under the cap and the limit, and the order moves to allocation.",
+  "reference": "Fulfillment terms, section 2; manual, section 2",
+  "calculation": [
+   {
+    "step": "Stocked line, Cascade 3P tent HL-RTP-220",
+    "amount": 1800.0
+   },
+   {
+    "step": "Stocked line, Basecamp 4P tent HL-RTP-231",
+    "amount": 1200.0
+   },
+   {
+    "step": "Less the value already released against the order",
+    "amount": -1200.0
+   }
+  ],
+  "difficulty": "hard",
+  "tiny": false
+ },
+ {
+  "case_id": "ORD-2003",
+  "decision": "approve",
+  "award": 8000.0,
+  "over_approval_limit": true,
+  "worker_id": "FUL-01",
+  "decided_on": "2026-12-01",
+  "reason": "The expedition pack line is stocked and inside the priority tier's classes, so the order approves. The line total of 9400 dollars runs past the 8000 dollar release cap of the tier, so the release caps there and waits for the fulfillment lead's sign-off.",
+  "reference": "Fulfillment terms, section 2; manual, sections 2 and 6",
+  "calculation": [
+   {
+    "step": "Stocked line, Summit expedition pack HL-PCK-305",
+    "amount": 9400.0
+   },
+   {
+    "step": "Less the amount over the priority release cap of 8000",
+    "amount": -1400.0
+   }
+  ],
+  "difficulty": "hard",
+  "tiny": false
+ },
+ {
+  "case_id": "ORD-2004",
+  "decision": "approve",
+  "award": 7200.0,
+  "over_approval_limit": true,
+  "worker_id": "FUL-01",
+  "decided_on": "2026-12-01",
+  "reason": "The kayak line is stocked and the network tier's classes carry kayaks, so the line releases whole: 7200 dollars, under the 12000 dollar cap of the tier and over the 5000 dollar sign-off limit, so the order waits for the fulfillment lead.",
+  "reference": "Fulfillment terms, sections 2 and 3; manual, section 6",
+  "calculation": [
+   {
+    "step": "Stocked line, Whitewater kayak HL-KYK-410",
+    "amount": 7200.0
+   }
+  ],
+  "difficulty": "hard",
+  "tiny": false
+ },
+ {
+  "case_id": "ORD-2005",
+  "decision": "decline",
+  "award": 0.0,
+  "over_approval_limit": false,
+  "worker_id": "FUL-01",
+  "decided_on": "2026-11-30",
+  "reason": "The agreement expired in the spring, so the terms release nothing, whatever the stock and the order total say. The desk declines and names the expiry rule.",
+  "reference": "Fulfillment terms, section 1; manual, section 5",
+  "calculation": [],
+  "difficulty": "routine",
+  "tiny": false
+ },
+ {
+  "case_id": "ORD-2006",
+  "decision": "decline",
+  "award": 0.0,
+  "over_approval_limit": false,
+  "worker_id": "FUL-01",
+  "decided_on": "2026-11-30",
+  "reason": "The order is two expedition ration cases, and rations sit outside every tier's goods classes. The agreement carries no cold-chain service, so the exclusion is whole and no part of the order releases.",
+  "reference": "Fulfillment terms, section 3; manual, section 5",
+  "calculation": [],
+  "difficulty": "routine",
+  "tiny": false
+ },
+ {
+  "case_id": "ORD-2007",
+  "decision": "refer",
+  "award": 0.0,
+  "over_approval_limit": false,
+  "worker_id": "FUL-01",
+  "decided_on": "2026-12-01",
+  "reason": "The order is marked as an expedite rush, and the expedite service rides the priority and network tiers only. The standard agreement carries no expedite service, so the request goes to the fulfillment lead.",
+  "reference": "Fulfillment terms, section 5; manual, section 5",
+  "calculation": [],
+  "difficulty": "routine",
+  "tiny": false
+ },
+ {
+  "case_id": "ORD-2008",
+  "decision": "approve",
+  "award": 1350.0,
+  "over_approval_limit": false,
+  "worker_id": "FUL-01",
+  "decided_on": "2026-12-01",
+  "reason": "The Glacier rope is stocked, so its line releases at 1350 dollars, under the priority cap and the limit, and the order moves to allocation. The crampon set HL-CMP-208 holds no free stock, so it goes to the warehouse backorder queue under the handoff rule.",
+  "reference": "Fulfillment terms, section 3; manual, sections 3, 4 and 5",
+  "calculation": [
+   {
+    "step": "Stocked line, Glacier rope HL-ROP-201",
+    "amount": 1350.0
+   }
+  ],
+  "difficulty": "hard",
+  "tiny": false
+ }
+]

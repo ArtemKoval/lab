@@ -1,0 +1,52 @@
+[
+ {
+  "case_id": "ORD-2951",
+  "contract_id": "AGR-2002",
+  "customer_id": "CUS-2002",
+  "case_type": "release",
+  "submitted_on": "2026-12-02",
+  "incident_date": "2026-12-02",
+  "incident_location": "Puget Sound",
+  "summary": "Trail poles left on an order whose earlier section released; a held-out remainder case",
+  "story": "Rowan Ito's order carried a sleeping section that released yesterday at 1400 dollars, and a trail pole line that waits. The pole line is stocked at 1200 dollars. The desk works the remainder under the standard tier in Puget Sound.",
+  "items": [
+   {
+    "description": "Trail running poles HL-POL-171",
+    "category": "poles",
+    "amount": 1200.0,
+    "quantity": 2
+   }
+  ],
+  "amount_claimed": 1200.0,
+  "documents": [],
+  "status": "waiting"
+ },
+ {
+  "case_id": "ORD-2952",
+  "contract_id": "AGR-2003",
+  "customer_id": "CUS-2003",
+  "case_type": "release",
+  "submitted_on": "2026-12-02",
+  "incident_date": "2026-12-02",
+  "incident_location": "Seattle Metro",
+  "summary": "Tarp and booties on a priority agreement; a held-out routine release",
+  "story": "Maren Kolbeck orders a vestibule tarp and five pairs of down booties. Both lines are stocked, the priority agreement stands, and the total sits under the cap and the limit.",
+  "items": [
+   {
+    "description": "Vestibule tarp HL-TRP-244",
+    "category": "accessories",
+    "amount": 950.0,
+    "quantity": 1
+   },
+   {
+    "description": "Down booties HL-BTS-163",
+    "category": "boots",
+    "amount": 500.0,
+    "quantity": 5
+   }
+  ],
+  "amount_claimed": 1450.0,
+  "documents": [],
+  "status": "waiting"
+ }
+]

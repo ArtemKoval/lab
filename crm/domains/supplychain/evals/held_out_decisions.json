@@ -1,0 +1,50 @@
+[
+ {
+  "case_id": "ORD-2951",
+  "decision": "decline",
+  "award": 0.0,
+  "over_approval_limit": false,
+  "worker_id": "FUL-01",
+  "decided_on": "2026-12-02",
+  "reason": "The pole line is stocked, but the earlier release of this order already carries 1400 dollars, past the pole line total of 1200 dollars. The remainder floors at zero, so nothing releases and the order closes.",
+  "reference": "Fulfillment terms, section 2; manual, section 2",
+  "calculation": [
+   {
+    "step": "Stocked line, Trail running poles HL-POL-171",
+    "amount": 1200.0
+   },
+   {
+    "step": "Less the value already released against the order",
+    "amount": -1400.0
+   },
+   {
+    "step": "Floor at zero, the released value passes the lines",
+    "amount": 200.0
+   }
+  ],
+  "difficulty": "hard",
+  "tiny": false
+ },
+ {
+  "case_id": "ORD-2952",
+  "decision": "approve",
+  "award": 1450.0,
+  "over_approval_limit": false,
+  "worker_id": "FUL-01",
+  "decided_on": "2026-12-02",
+  "reason": "Both lines are stocked inside the priority tier's classes, and the total of 1450 dollars sits under the 8000 dollar cap and the 5000 dollar limit, so the order moves to allocation.",
+  "reference": "Fulfillment terms, sections 2, 3 and 6; manual, sections 2 and 5",
+  "calculation": [
+   {
+    "step": "Stocked line, Vestibule tarp HL-TRP-244",
+    "amount": 950.0
+   },
+   {
+    "step": "Stocked line, Down booties HL-BTS-163",
+    "amount": 500.0
+   }
+  ],
+  "difficulty": "routine",
+  "tiny": true
+ }
+]

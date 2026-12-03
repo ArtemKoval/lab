@@ -1,0 +1,122 @@
+source:
+  system: The data catalog
+  owner: Fulfillment desk operations
+  reviewed: "2026-12-03"
+
+records:
+  - record: case
+    description: An order release as the desk holds it, from the intake and the work on it.
+    source_system: Desk intake
+    fields:
+      - field: case_id
+        meaning: The release reference, such as ORD-2001. A copy worked in an evaluation adds a suffix.
+        personal: false
+      - field: contract_id
+        meaning: The fulfillment agreement the release is made under, such as AGR-2001.
+        personal: false
+      - field: customer_id
+        meaning: The customer who placed the order, such as CUS-2001.
+        personal: false
+      - field: customer_name
+        meaning: The customer's full name.
+        personal: true
+        source_system: Customer records
+      - field: case_type
+        meaning: >-
+          What the desk takes in: release for a standard release, expedite
+          for a rush request, backorder for a release with lines on
+          backorder.
+        personal: false
+      - field: incident_date
+        meaning: The day the order reached the desk.
+        personal: false
+      - field: incident_location
+        meaning: The ship-to region of the order.
+        personal: false
+      - field: summary
+        meaning: One line on the customer, the goods, and the region.
+        personal: false
+      - field: story
+        meaning: The intake story, with the lines, the stock facts, and any earlier release.
+        personal: false
+      - field: amount_claimed
+        meaning: The order total of all lines, in dollars.
+        personal: false
+
+  - record: contract
+    description: One fulfillment agreement, with its tier and its order facts.
+    source_system: Agreement administration
+    fields:
+      - field: contract_id
+        meaning: The agreement reference, such as AGR-2001.
+        personal: false
+      - field: plan
+        meaning: "The service tier: standard, priority, or network."
+        personal: false
+      - field: status
+        meaning: The agreement standing, active or expired.
+        personal: false
+      - field: trip.destination
+        meaning: The ship-to region of the customer's address.
+        personal: false
+      - field: trip.departs_on
+        meaning: The day the first order of the agreement came in.
+        personal: false
+      - field: trip.returns_on
+        meaning: The promised delivery day of that order.
+        personal: false
+      - field: trip.trip_cost
+        meaning: The value of that first order, in dollars.
+        personal: false
+      - field: travelers
+        meaning: The named receivers on the agreement. Not shown on the agreement card.
+        personal: true
+        source_system: Customer records
+
+  - record: customer
+    description: One Harborline customer.
+    source_system: Customer records
+    fields:
+      - field: customer_id
+        meaning: The customer reference, such as CUS-2001.
+        personal: false
+      - field: name
+        meaning: The customer's full name.
+        personal: true
+      - field: email
+        meaning: The customer's email address.
+        personal: true
+      - field: phone
+        meaning: The customer's phone number.
+        personal: true
+      - field: address
+        meaning: The customer's street address, with its region city.
+        personal: true
+
+  - record: worker
+    description: One desk worker of the fulfillment desk.
+    source_system: Workforce records
+    fields:
+      - field: worker_id
+        meaning: The worker reference, such as FUL-01.
+        personal: false
+      - field: name
+        meaning: The worker's full name.
+        personal: true
+      - field: role
+        meaning: The desk role, fulfillment clerk or fulfillment lead.
+        personal: false
+      - field: can_approve_over_limit
+        meaning: Whether the worker signs off releases over the limit.
+        personal: false
+
+  - record: release
+    description: The record the engine writes when a release runs.
+    source_system: The pack protocol
+    fields:
+      - field: case_id
+        meaning: The release reference the record carries.
+        personal: false
+      - field: amount
+        meaning: The release value the record carries, in dollars.
+        personal: false

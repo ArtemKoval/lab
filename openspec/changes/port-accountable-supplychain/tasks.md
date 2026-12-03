@@ -1,34 +1,34 @@
 ## 1. The pack tree
 
-- [ ] 1.1 Create `crm/domains/supplychain/` with `manifest.json`: the name
+- [x] 1.1 Create `crm/domains/supplychain/` with `manifest.json`: the name
   `supplychain`, `engine_api` 2, the settings with
   `award_approval_limit` at 5000.0, the documents `wording` and `manual`,
   the seed files, the resolutions, the outcome `release` bound to
   `resolve` with the gated effect, and the vocabulary section with the
   noun mapping of the design.
-- [ ] 1.2 Write `rules.py` with the release arithmetic (sum the stocked
+- [x] 1.2 Write `rules.py` with the release arithmetic (sum the stocked
   lines, subtract `paid_by_others`, floor at zero, cap at
   `release_cap`, record every step) and the sign-off question, with
   `tests/test_supplychain_rules.py`.
-- [ ] 1.3 Write `protocol.py` with the five verbs and the release record,
+- [x] 1.3 Write `protocol.py` with the five verbs and the release record,
   with `tests/test_supplychain_protocol.py`.
-- [ ] 1.4 Write `policy/wording.md` (tier terms, stocked-line rule, goods
+- [x] 1.4 Write `policy/wording.md` (tier terms, stocked-line rule, goods
   gate, region gate) and `policy/manual.md` (funnel stages in order,
   backorder handoff, expedite rule, escalation over 5000 dollars).
-- [ ] 1.5 Write the five context files: `glossary.yaml`, `plans.yaml`,
+- [x] 1.5 Write the five context files: `glossary.yaml`, `plans.yaml`,
   `data_dictionary.yaml`, `case_rules.yaml`, and `reference_data.yaml`
   with the curated catalog of about 30 SKUs.
-- [ ] 1.6 Write the seed files: `company.json`, `workers.json`,
+- [x] 1.6 Write the seed files: `company.json`, `workers.json`,
   `customers.json`, `contracts.json`, `cases.json` (eight orders over the
   three case types), `improvement.json`, `models.json`, and the three
   `security/` files.
-- [ ] 1.7 Write the four instruction files `case.md`, `queue.md`,
+- [x] 1.7 Write the four instruction files `case.md`, `queue.md`,
   `recipe.md`, and `improver.md`, with the served tools only and the
   taught line shape.
-- [ ] 1.8 Write `evals/decisions.json`, `evals/held_out_cases.json`, and
+- [x] 1.8 Write `evals/decisions.json`, `evals/held_out_cases.json`, and
   `evals/held_out_decisions.json` with the coverage of the eval
   requirement.
-- [ ] 1.9 Write `tests/test_supplychain_pack.py` and
+- [x] 1.9 Write `tests/test_supplychain_pack.py` and
   `tests/test_supplychain_assignment.py`: the loader pin, the seed
   records in the engine models, the served-tool pin, the eval coverage,
   the card-row pin, and the catalog match.
