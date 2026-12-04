@@ -32,9 +32,17 @@ const RUBRIC: Record<string, Record<string, RubricSection> | undefined> =
     Record<string, RubricSection> | undefined
   >;
 
-const report: { page: string; pass: boolean; findings: string[] }[] = [];
+interface Verdict {
+  page: string;
+  pass: boolean;
+  findings: string[];
+}
 
 test.use({ storageState: WORKERS.marta.storage });
+// The desk renders in an inner scroll container capped by the viewport, so
+// fullPage alone holds only the first frame. The tall viewport lets the
+// whole page render into one capture.
+test.use({ viewport: { width: 1280, height: 2400 } });
 
 // eslint-disable-next-line playwright/no-skipped-test
 test.skip(
@@ -44,14 +52,7 @@ test.skip(
 
 test.beforeAll(() => {
   mkdirSync(RESULTS, { recursive: true });
-});
-
-test.afterAll(() => {
-  if (!FLAG || !KEY) return;
-  writeFileSync(
-    join(RESULTS, "vision-report.json"),
-    JSON.stringify(report, null, 1) + "\n",
-  );
+  writeFileSync(join(RESULTS, "vision-report.json"), "[]\n");
 });
 
 async function grade(pageName: string, file: string) {
@@ -108,30 +109,72 @@ async function grade(pageName: string, file: string) {
     findings?: string[];
   };
   const findings = verdict.findings ?? [];
-  report.push({
-    page: pageName,
-    pass: verdict.pass,
-    findings,
-  });
+  // The report read-appends-writes after every verdict: each test may run
+  // in its own module instance, so the file is the one shared state, and a
+  // failed test never loses the verdicts that came before it.
+  let report: Verdict[];
+  try {
+    report = JSON.parse(
+      readFileSync(join(RESULTS, "vision-report.json"), "utf8"),
+    ) as Verdict[];
+  } catch {
+    report = [];
+  }
+  report.push({ page: pageName, pass: verdict.pass, findings });
+  writeFileSync(
+    join(RESULTS, "vision-report.json"),
+    JSON.stringify(report, null, 1) + "\n",
+  );
   return verdict;
 }
 
+// The capture settles on real content before the shot: the probe waits
+// for the page's data to land, so the rubric never grades a loading
+// placeholder. The probe is structural (a role), never a pack word.
+async function settle(
+  page: import("@playwright/test").Page,
+  probe: "columnheader" | "heading" | "spinbutton" | "term",
+) {
+  const target = page.getByRole(probe).first();
+  await target.scrollIntoViewIfNeeded();
+  await expect(target).toBeVisible();
+}
+
 const cases = [
-  { name: "queue", shot: "queue.png", path: "/" },
-  { name: "scoreboard", shot: "scoreboard.png", path: "/scoreboard" },
-  { name: "settings", shot: "settings.png", path: "/settings" },
+  { name: "queue", shot: "queue.png", path: "/", probe: "columnheader" },
+  {
+    name: "scoreboard",
+    shot: "scoreboard.png",
+    path: "/scoreboard",
+    probe: "heading",
+  },
 ] as const;
 
 for (const entry of cases) {
   test(`the vision rubric grades the ${entry.name}`, async ({ page }) => {
     await page.goto(entry.path);
-    await expect(page.locator("body")).toBeVisible();
+    await settle(page, entry.probe);
     const file = join(RESULTS, entry.shot);
     await page.screenshot({ path: file, fullPage: true });
     const verdict = await grade(entry.name, file);
     expect(verdict.pass, verdict.findings?.join("; ") ?? "").toBe(true);
   });
 }
+
+// The settings page renders the approval form for the fulfillment lead
+// only; a clerk's read-only view carries no spinbutton.
+test.describe("the lead's settings", () => {
+  test.use({ storageState: WORKERS.devin.storage });
+
+  test("the vision rubric grades the settings", async ({ page }) => {
+    await page.goto("/settings");
+    await settle(page, "spinbutton");
+    const file = join(RESULTS, "settings.png");
+    await page.screenshot({ path: file, fullPage: true });
+    const verdict = await grade("settings", file);
+    expect(verdict.pass, verdict.findings?.join("; ") ?? "").toBe(true);
+  });
+});
 
 test("the vision rubric grades one order release", async ({ page }) => {
   await page.goto("/");
