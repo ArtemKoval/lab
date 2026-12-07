@@ -23,6 +23,11 @@ PYTHONPATH=tools/budget_gate:tools/handover_telemetry \
 # prints one USD figure, or exit 2 with the next action
 ```
 
+The pricing reads the whole session transcript on every dispatch, with
+the hook capped at 15 seconds. On the largest sessions the parse can
+exceed the cap. The harness then treats the hook as errored and allows
+the call. The gate fails open exactly where the spend is biggest.
+
 Turn the gate on for one session:
 
 ```bash

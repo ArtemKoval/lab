@@ -75,7 +75,7 @@ def _session_spend(event):
 
 def _deny(args, tool, spend, cap):
     """Print the refusal on the surface the run selected, and return 2."""
-    message = core.deny_message(tool or "the call", spend, cap, {})
+    message = core.deny_message(tool or "the call", spend, cap)
     if args.as_json:
         print(json.dumps({"decision": "block", "reason": message}))
     else:
@@ -84,7 +84,11 @@ def _deny(args, tool, spend, cap):
 
 
 def _check(args, stream):
-    cap = core.cap_from_env(dict(os.environ))
+    environ = dict(os.environ)
+    warning = core.cap_warning(environ)
+    if warning:
+        print(warning, file=sys.stderr)
+    cap = core.cap_from_env(environ)
     if cap is None:
         return 0
     try:

@@ -1,6 +1,6 @@
-"""Tests for the hook shim: off by default, deny over the cap, allow
-under it, and fail open without a root. The shim runs as a subprocess
-the way the settings wiring runs it."""
+"""Tests for the hook shim: off by default, deny over the cap, and
+allow under it. The shim runs as a subprocess the way the settings
+wiring runs it, with CLAUDE_PROJECT_DIR set to the repository root."""
 
 import os
 import subprocess

@@ -21,8 +21,10 @@ hook wiring, the feature-pipeline skill, and the contract-heavy delivery
 carry decisions the paper classifies as A1 and A2 presets. The served
 model on every role is glm-5.3-flash (ADR 0011). The paper tests no GLM
 model, so the crossover placement for this pin is inferred, not
-measured. The measured spend of the past unattended runs here is $13.12
-and $56.53 per session.
+measured. The measured spend of the past unattended runs here is $13.12 for
+session 33746924 and $56.53 for session 58eab457, priced with
+`PYTHONPATH=tools/handover_telemetry tools/zai_routing_audit/.venv/bin/python -m handover_telemetry build --session <id>`
+(observed).
 
 ## Decision
 

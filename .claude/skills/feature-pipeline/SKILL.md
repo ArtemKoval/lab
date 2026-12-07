@@ -298,7 +298,7 @@ skill saying "always do X" is a wish; a hook enforces it.
   which owns `settings.json`. A hook reads a JSON event on stdin; exit 2 blocks
   a blockable event (or JSON stdout sets `decision`, `permissionDecision`,
   `updatedInput`, `additionalContext`), exit 0 allows, other codes are
-  non-blocking errors. This repo runs ten hook scripts across six hook
+  non-blocking errors. This repo runs eleven hook scripts across six hook
   events: the SessionStart charter (`.claude/hooks/harness-charter.sh`),
   the Write and Edit spec STE gate (`.claude/hooks/spec-ste-gate.sh`), the
   Write and Edit spec-gates protect hook

@@ -166,3 +166,10 @@ def test_check_denies_through_live_pricing_on_the_event_session(monkeypatch):
     assert code == 2
     assert asked == ["abc-123"]
     assert "budget-gate" in err
+
+
+def test_check_warns_on_a_set_but_unusable_cap():
+    code, out, err = _run(["check"], EVENT, cap="3O", spend=999)
+    assert code == 0
+    assert "stays off" in err
+    assert out == ""

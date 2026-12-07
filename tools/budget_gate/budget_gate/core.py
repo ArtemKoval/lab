@@ -19,7 +19,8 @@ def cap_from_env(environ):
     """Read the cap in USD from the environment, or None when unset.
 
     None means the gate is off: the default state until an operator
-    sets a cap from the observed spend distribution.
+    sets a cap from the observed spend distribution. A set but unusable
+    value (garbage or negative) also reads as off; cap_warning names it.
     """
     raw = environ.get(CAP_ENV, "").strip()
     if not raw:
@@ -31,6 +32,24 @@ def cap_from_env(environ):
     if value < 0:
         return None
     return value
+
+
+def cap_warning(environ):
+    """Return one stderr line when the cap env is set but unusable.
+
+    An operator who exports a typo'd cap believes the gate is on; the
+    warning keeps that state loud while the gate stays off.
+    """
+    raw = environ.get(CAP_ENV, "").strip()
+    if not raw:
+        return None
+    try:
+        value = float(raw)
+    except ValueError:
+        return f"budget-gate: {CAP_ENV}={raw!r} is not a number; the gate stays off"
+    if value < 0:
+        return f"budget-gate: {CAP_ENV}={raw!r} is negative; the gate stays off"
+    return None
 
 
 def spend_from_env(environ):
@@ -55,7 +74,7 @@ def decide(spend, cap):
     return spend >= cap
 
 
-def deny_message(tool, spend, cap, environ):
+def deny_message(tool, spend, cap):
     """Build the refusal line for one denied tool call."""
     return _DENY_MESSAGE.format(tool=tool, spend=spend, cap=cap, cap_env=CAP_ENV)
 

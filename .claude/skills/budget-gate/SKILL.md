@@ -1,6 +1,10 @@
 ---
 name: budget-gate
-description: Work with the budget gate, the static spend ceiling for unattended agent loops. Use this skill when a dispatch gets denied by budget-gate, when the user asks about the session spend cap, when an unattended loop needs a spend stop, or when the gate needs a cap value set from the observed run distribution. Gives the env seam, the pricing command, and the off-by-default rule.
+description: Work with the budget gate, the static spend ceiling for
+unattended agent loops. Use this skill when a dispatch gets denied by
+budget-gate, when the user asks about the session spend cap, when an
+unattended loop needs a spend stop, or when the gate needs a cap value
+from the observed run distribution.
 ---
 
 # budget-gate

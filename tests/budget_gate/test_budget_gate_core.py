@@ -38,7 +38,7 @@ def test_decide_allows_when_the_gate_is_off_or_blind():
 
 
 def test_deny_message_names_the_tool_the_spend_and_the_escape():
-    message = core.deny_message("Task", 41.5, 30.0, {})
+    message = core.deny_message("Task", 41.5, 30.0)
     assert "Task" in message
     assert "$41.50" in message
     assert "$30.00" in message
@@ -56,3 +56,18 @@ def test_cap_from_env_accepts_zero_and_sub_one_caps():
     fine. Both pins separate the boundary mutants of the guard."""
     assert core.cap_from_env({"BUDGET_GATE_CAP_USD": "0"}) == 0.0
     assert core.cap_from_env({"BUDGET_GATE_CAP_USD": "0.5"}) == 0.5
+
+
+def test_cap_warning_names_a_set_but_unusable_cap():
+    assert core.cap_warning({"BUDGET_GATE_CAP_USD": "3O"}) is not None
+    assert core.cap_warning({"BUDGET_GATE_CAP_USD": "-5"}) is not None
+    assert core.cap_warning({"BUDGET_GATE_CAP_USD": "30"}) is None
+    assert core.cap_warning({}) is None
+
+
+def test_cap_warning_stays_quiet_on_zero_and_sub_one_caps():
+    """A zero cap denies everything and stays on; a sub-one cap prices
+    fine. Both pins separate the boundary mutants of the guard."""
+    assert core.cap_warning({"BUDGET_GATE_CAP_USD": "0"}) is None
+    assert core.cap_warning({"BUDGET_GATE_CAP_USD": "0.5"}) is None
+
