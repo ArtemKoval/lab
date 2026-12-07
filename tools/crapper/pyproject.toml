@@ -8,7 +8,10 @@ classifiers = ["License :: OSI Approved :: Zero-Clause BSD (0BSD)"]
 requires-python = ">=3.11"
 dependencies = [
     "tree-sitter>=0.24",
-    "tree-sitter-language-pack>=0.7",
+    # Pinned: the pack removed the download and get_parser symbols in
+    # releases after 1.28.0, and the parser import dies on a fresh
+    # install. Bump only through this repository's own gate suite.
+    "tree-sitter-language-pack==1.28.0",
 ]
 
 [project.scripts]
