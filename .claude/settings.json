@@ -2,7 +2,7 @@
     "outputStyle": "ASD-STE100",
     "statusLine": {
         "type": "command",
-        "command": "/home/repos/lab/tools/zai_routing_audit/.venv/bin/python /home/repos/lab/tools/session_statusline/session_statusline.py",
+        "command": "/Users/art/Documents/git/lab/tools/zai_routing_audit/.venv/bin/python /Users/art/Documents/git/lab/tools/session_statusline/session_statusline.py",
         "padding": 0,
         "refreshInterval": 15
     },
@@ -80,6 +80,18 @@
                         "type": "command",
                         "command": "\"$CLAUDE_PROJECT_DIR/.claude/hooks/cc-logging.sh\"",
                         "timeout": 10,
+                        "async": false,
+                        "shell": "bash"
+                    }
+                ]
+            },
+            {
+                "matcher": "Task|Agent|Workflow",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "\"$CLAUDE_PROJECT_DIR/.claude/hooks/budget-gate.sh\"",
+                        "timeout": 15,
                         "async": false,
                         "shell": "bash"
                     }
