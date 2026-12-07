@@ -6,7 +6,15 @@ from pathlib import Path
 
 @lru_cache(maxsize=None)
 def parser_for(language: str):
-    from tree_sitter_language_pack import download, get_parser
+    from tree_sitter_language_pack import get_parser
+
+    # The pack dropped the download symbol in releases after 1.28.0; the
+    # fallback only runs when the local cache misses, and only when the
+    # installed pack still carries the symbol.
+    try:
+        from tree_sitter_language_pack import download
+    except ImportError:
+        download = None
 
     # The local cache serves the parser offline. The download runs only
     # when the pack has not cached the language yet, so a release
@@ -14,7 +22,8 @@ def parser_for(language: str):
     try:
         return get_parser(language)
     except Exception:
-        download([language])
+        if download is not None:
+            download([language])
     return get_parser(language)
 
 
