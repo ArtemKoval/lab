@@ -5,9 +5,17 @@ from functools import lru_cache
 
 @lru_cache(maxsize=None)
 def parser_for(language: str):
-    from tree_sitter_language_pack import download, get_parser
+    from tree_sitter_language_pack import get_parser
 
-    download([language])
+    # The pack dropped the download symbol in releases after 1.28.0; the
+    # prefetch runs only when the installed pack still carries it.
+    try:
+        from tree_sitter_language_pack import download
+    except ImportError:
+        download = None
+
+    if download is not None:
+        download([language])
     return get_parser(language)
 
 
