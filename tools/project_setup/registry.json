@@ -259,6 +259,19 @@
       ],
       "install": "python3 tools/session_statusline_setup/session_statusline_setup.py --repo-root . --install",
       "requires": "The zai-routing-audit-python-deps unit first; the status line command runs through the shared venv"
+    },
+    {
+      "id": "helix-venv",
+      "kind": "vendor-venv",
+      "purpose": "Builds the venv for the vendored Helix framework at tools/helix/.venv. The doctor examines the four vendor copies, the provenance record, the requirements file, and the venv import, and builds the venv on install.",
+      "check": [
+        "python3",
+        "tools/helix_setup/helix_setup.py",
+        "--repo-root",
+        "."
+      ],
+      "install": "python3 tools/helix_setup/helix_setup.py --repo-root . --install",
+      "requires": "No other unit first; the pip install pulls the framework stack and can take minutes"
     }
   ]
 }

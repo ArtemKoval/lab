@@ -174,3 +174,6 @@ W3/
 
 # A tool-local uv lock, regenerated whenever uv runs inside the tool.
 tools/spec_ste_check/uv.lock
+
+# Helix lab runtime archive (untracked per the self-improving-agents spec)
+reports/helix/**/helix_archive.sqlite

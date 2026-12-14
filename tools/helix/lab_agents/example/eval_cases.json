@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "id": "weather-vs-climate",
+      "question": "Explain the difference between weather and climate.",
+      "keywords": ["weather", "climate", "long-term"]
+    },
+    {
+      "id": "sky-blue",
+      "question": "Why does the sky appear blue during the day?",
+      "keywords": ["rayleigh", "scatter", "blue"]
+    },
+    {
+      "id": "ice-floats",
+      "question": "Why does ice float on water?",
+      "keywords": ["density", "expands", "float"]
+    }
+  ]
+}
