@@ -1,0 +1,6 @@
+{
+  "example": {
+    "domain": "example",
+    "assets_dir": "tools/helix/lab_agents/example"
+  }
+}

@@ -41,6 +41,8 @@ Fast mode keeps these steps:
   Branch protection removes this rule: when protection holds the merge,
   the run waits for the green CI result.
 - The smoke run of the deliverable, and the `sec-scan --diff` scan.
+- Step 8.5: the self-improving agent create-or-update decision runs in
+  fast mode too.
 - The reduced Step 13: open the debt issue, merge, delete the branch,
   and resync the mainline.
 
@@ -450,6 +452,27 @@ Verify, don't assume.
   check by default, `--install`, `--json` with an `ok` field, `--repo-root`,
   exit 0/2; the completeness test in `tests/project_setup/` fails until it is
   registered.
+
+## Step 8.5 — Self-improving agent (create or update)
+
+This step runs on every invocation, in fast mode too, and no clause of
+the step names a skip. Run it before the test gates of Step 9:
+
+1. Read the agents registry at `tools/helix/agents.json`.
+2. Derive the task domain from the task's primary surface, as one
+   kebab-case name.
+3. Examine the registry for an agent whose domain owns the task.
+4. Create the agent when none owns the task. Update the owning agent
+   when one exists. The update writes the agent id, the task domain,
+   and one outcome record for the invocation.
+5. Add one eval case to the owning agent when the task's behavior is
+   measurable.
+6. Keep the improvement rounds a manual command. The promotion gate
+   stays with the operator.
+
+The `self-improving-agent` skill owns the commands and the reading
+rules. The registry, the records, and the CLI fall under the normal
+tests and gates of Step 9.
 
 ## Step 9 — Run tests and gates
 

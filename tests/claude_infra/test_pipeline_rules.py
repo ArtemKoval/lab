@@ -225,3 +225,40 @@ def test_dispatch_checklist_present():
         "retrieves anything",
     ):
         assert item in text
+
+
+def test_step_85_pins_the_create_or_update_contract():
+    text = _collapsed(PIPELINE)
+    assert "## Step 8.5 — Self-improving agent (create or update)" in text
+    assert "This step runs on every invocation" in text
+    assert "no clause of the step names a skip" in text
+    assert "Read the agents registry at `tools/helix/agents.json`" in text
+    assert "Create the agent when none owns the task" in text
+    assert "Update the owning agent when one exists" in text
+    assert (
+        "The update writes the agent id, the task domain, and one "
+        "outcome record for the invocation" in text
+    )
+    assert "Add one eval case to the owning agent" in text
+    assert "The promotion gate stays with the operator" in text
+
+
+def test_step_85_runs_in_fast_mode():
+    text = _collapsed(PIPELINE)
+    assert (
+        "Step 8.5: the self-improving agent create-or-update decision "
+        "runs in fast mode too" in text
+    )
+
+
+def test_step_85_names_the_owning_skill():
+    text = _collapsed(PIPELINE)
+    assert "The `self-improving-agent` skill owns the commands" in text
+    skill = (
+        REPO_ROOT / ".claude" / "skills" / "self-improving-agent"
+        / "SKILL.md"
+    )
+    assert skill.is_file()
+    skill_text = _collapsed(skill)
+    assert "create-or-update decision (step 8.5)" in skill_text
+    assert "python3 tools/helix/helix_lab.py create" in skill_text

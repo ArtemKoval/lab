@@ -59,7 +59,7 @@ The `version` key of the file is the version of the file format.
 | Field | Description |
 |---|---|
 | `id` | A unique name in kebab-case. |
-| `kind` | The type of the unit, for example `system-tool`. |
+| `kind` | The type of the unit, for example `system-tool` or `vendor-venv`. |
 | `purpose` | The reason that the repository uses the unit. |
 | `check` | A command as a list of words. Exit code 0 means that the unit is ready. |
 | `install` | The command that installs the unit. |
