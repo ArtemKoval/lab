@@ -17,7 +17,7 @@ import asyncio
 import json
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 TOOL_DIR = Path(__file__).resolve().parent
@@ -45,7 +45,7 @@ def _fail(message):
 
 def _now_stamp():
     """Return the UTC timestamp for record names and bodies."""
-    return datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    return datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
 
 
 def _load_registry():
@@ -151,7 +151,7 @@ def cmd_update(args):
             "again with a listed outcome."
         )
     payload = {
-        "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "ts": datetime.now(UTC).isoformat(timespec="seconds"),
         "agent": args.id,
         "task": args.task,
         "outcome": args.outcome,
@@ -166,8 +166,8 @@ def _load_framework():
     if str(TOOL_DIR) not in sys.path:
         sys.path.insert(0, str(TOOL_DIR))
     try:
-        from helix.artifact import Subtype, genesis
         from helix.archive.sqlite_backend import SQLiteArchive
+        from helix.artifact import Subtype, genesis
         from helix.search.base import Variant
         from helix.signal import GapMeasurement
     except ImportError as exc:
@@ -339,7 +339,7 @@ def cmd_round(args):
     )
     asyncio.run(archive.record(variant, measurement))
     summary = {
-        "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "ts": datetime.now(UTC).isoformat(timespec="seconds"),
         "agent": args.id,
         "artifact_id": artifact_id,
         "reference_version": ref_version,
