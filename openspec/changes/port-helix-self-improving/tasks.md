@@ -37,5 +37,5 @@
 
 - [x] 6.1 Run the full hermetic suite plus `openspec validate port-helix-self-improving --type change --strict`.
 - [ ] 6.2 Diff the staged set against the expected set before the first commit.
-- [ ] 6.3 Open the implementation pull request with the summary, the test plan, and the line `gate-integrity: acknowledged`.
+- [x] 6.3 Open the implementation pull request with the summary, the test plan, and the line `gate-integrity: acknowledged`.
 - [ ] 6.4 Merge after green, delete the branch, and open the archive change through `/opsx:archive`.
