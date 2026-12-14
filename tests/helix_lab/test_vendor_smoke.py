@@ -32,24 +32,57 @@ IGNORED = (
 )
 
 
-@pytest.mark.e2e
-def test_vendor_smoke_runs_the_upstream_suite():
-    if os.environ.get("HELIX_VENDOR_E2E") != "1":
-        pytest.skip("HELIX_VENDOR_E2E is not set")
-    python = VENDOR_ROOT / ".venv" / "bin" / "python"
+def _lane_python(root, env_value):
+    """Return the venv interpreter when the lane may run, else None."""
+    if env_value != "1":
+        return None
+    python = root / ".venv" / "bin" / "python"
     if not python.is_file():
-        pytest.skip("the helix venv is not built")
+        return None
+    return str(python)
+
+
+def _lane_argv(python):
+    """Return the lane command for one interpreter."""
     argv = [
-        str(python), "-m", "pytest", "-q",
+        python, "-m", "pytest", "-q",
         "-c", "lab_pytest.ini", "-p", "no:cacheprovider",
     ]
     for name in IGNORED:
         argv.append(f"--ignore=upstream_tests/{name}")
     argv.append("upstream_tests")
+    return argv
+
+
+@pytest.mark.e2e
+def test_vendor_smoke_runs_the_upstream_suite():
+    python = _lane_python(VENDOR_ROOT, os.environ.get("HELIX_VENDOR_E2E"))
+    if python is None:
+        pytest.skip("the vendor lane is not armed")
     done = subprocess.run(
-        argv, cwd=str(VENDOR_ROOT), capture_output=True, text=True,
+        _lane_argv(python),
+        cwd=str(VENDOR_ROOT), capture_output=True, text=True,
         timeout=1800,
     )
     assert done.returncode == 0, (
         done.stdout[-3000:] + "\n" + done.stderr[-1000:]
     )
+
+
+def test_lane_skips_without_the_variable(monkeypatch, tmp_path):
+    monkeypatch.delenv("HELIX_VENDOR_E2E", raising=False)
+    assert _lane_python(tmp_path, None) is None
+    assert _lane_python(tmp_path, "0") is None
+
+
+def test_lane_skips_without_the_venv(monkeypatch, tmp_path):
+    monkeypatch.setenv("HELIX_VENDOR_E2E", "1")
+    assert _lane_python(tmp_path, "1") is None
+
+
+def test_lane_argv_carries_the_ignores_and_the_ini():
+    argv = _lane_argv("python")
+    assert "-c" in argv and "lab_pytest.ini" in argv
+    ignored = [part for part in argv if part.startswith("--ignore=")]
+    assert len(ignored) == len(IGNORED)
+    assert argv[-1] == "upstream_tests"
