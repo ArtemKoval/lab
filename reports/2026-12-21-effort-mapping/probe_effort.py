@@ -9,8 +9,8 @@ nothing.
 
 Run:
 
-    python3 probe_effort.py            # plan only, sends nothing
-    python3 probe_effort.py --execute  # sends about 8 small requests
+    python3 probe_effort.py            # plan to stdout, sends nothing
+    python3 probe_effort.py --execute  # sends the requests, writes --output
 
 Exit code 0 means the probe ran. Exit code 2 means an operational
 failure. The auth token never prints.
@@ -22,6 +22,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -47,7 +48,8 @@ BETAS = [
 ]
 
 # One case per harness level, one no-effort control, one level the
-# coding plan maps, and one value nothing supports.
+# coding plan maps, one value nothing supports, and one thinking
+# disable check against its adaptive baseline.
 CASES = [
     {"label": "control-no-effort", "effort": None},
     {"label": "low", "effort": "low"},
@@ -57,16 +59,19 @@ CASES = [
     {"label": "max", "effort": "max"},
     {"label": "minimal", "effort": "minimal"},
     {"label": "invalid-turbo", "effort": "turbo"},
+    {
+        "label": "thinking-disabled",
+        "effort": "low",
+        "thinking": {"type": "disabled"},
+    },
 ]
 
 
 def redact(secret):
-    """Return a short redacted prefix of a secret value."""
+    """Return a placeholder that carries no part of the secret value."""
     if not secret:
         return ""
-    if len(secret) <= 8:
-        return "..."
-    return secret[:4] + "..."
+    return "[redacted]"
 
 
 def sanitize(text, token):
@@ -110,14 +115,14 @@ def console_base(base_url):
     return f"{parts.scheme}://{parts.netloc}"
 
 
-def build_payload(effort, max_tokens):
+def build_payload(effort, max_tokens, thinking=None):
     """Build one request body in the Claude Code wire shape."""
     payload = {
         "model": MODEL,
         "max_tokens": max_tokens,
         "messages": [{"role": "user", "content": PROMPT}],
         "betas": list(BETAS),
-        "thinking": {"type": "adaptive", "display": "updates"},
+        "thinking": thinking or {"type": "adaptive", "display": "updates"},
         "context_management": {
             "edits": [{"type": "clear_thinking_20251015", "keep": "all"}]
         },
@@ -229,10 +234,16 @@ def thinking_stats(content):
     return {"thinking_blocks": len(thinking_blocks), "thinking_chars": total}
 
 
+def utc_now():
+    """Return the current UTC time as one ISO string."""
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
 def plan(cases, max_tokens, repeat):
     """Return the run plan without sending anything."""
     return {
         "spend": False,
+        "captured_at": utc_now(),
         "model": MODEL,
         "max_tokens": max_tokens,
         "repeat": repeat,
@@ -263,11 +274,11 @@ def execute(
     origin = console_base(base_url)
     messages_url = base_url + "/v1/messages"
     quota_endpoint = origin + QUOTA_PATH
-    before = parse_quota(transport.get_json(quota_endpoint))
     rows = []
+    before = parse_quota(transport.get_json(quota_endpoint))
     for round_index in range(repeat):
         for case in cases:
-            payload = build_payload(case["effort"], max_tokens)
+            payload = build_payload(case["effort"], max_tokens, case.get("thinking"))
             row = {
                 "label": case["label"],
                 "effort_sent": case["effort"],
@@ -302,7 +313,14 @@ def execute(
             row["pools"] = pool_deltas(before, after)
             before = after
             rows.append(row)
-    return {"spend": True, "cases": rows}
+    return {
+        "spend": True,
+        "captured_at": utc_now(),
+        "model": MODEL,
+        "max_tokens": max_tokens,
+        "repeat": repeat,
+        "cases": rows,
+    }
 
 
 def print_table(data):
@@ -357,9 +375,9 @@ def main(argv=None):
         )
         return 2
     if not args.execute:
-        data = plan(cases, args.max_tokens, args.repeat)
-        print_table(data)
-        args.output.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+        # The plan carries no evidence, so it never overwrites an output
+        # file that holds results.
+        print(json.dumps(plan(cases, args.max_tokens, args.repeat), indent=2))
         return 0
     token = ""
     try:

@@ -25,8 +25,9 @@ coding plan map only in part:
 
 Measured depth on one fixed prompt, two rounds per level, stands in the
 findings table below. The documented collapse holds for `xhigh` and
-`max`, and does not hold for `medium`: `medium` produces roughly a
-quarter of the thinking text `high` produces on the same prompt.
+`max`, and does not hold for `medium`: `medium` produces a
+quarter to a third of the thinking text `high` produces on the same
+prompt.
 [confidence: observed for the measurements, derived for the comparison
 against the docs]
 
@@ -49,11 +50,14 @@ against the docs]
    - sweep 2: six cases at `max_tokens` 4096, two rounds per case.
    A third probe ran two single requests against the `thinking.type`
    field: one with `disabled`, one adaptive baseline. The probe script
-   and both sweep result files sit in
-   `reports/2026-12-21-effort-mapping/`.
+   and the three result files sit in
+   `reports/2026-12-21-effort-mapping/`. The quoted evidence extracts
+   of every cited source sit in
+   `reports/2026-12-21-effort-mapping/sources/`.
 5. Three verification agents re-read the primary sources and the repo
-   after the draft. They confirmed all 22 claims with quotes and
-   returned the new facts this report folds in.
+   after the draft. They confirmed the 22 claims of the verification
+   brief, with quotes for each, and returned the new facts that this
+   report includes.
 
 ## The Claude Code side
 
@@ -63,16 +67,16 @@ against the docs]
   and how much it thinks. A higher level buys deeper reasoning at the
   cost of latency and tokens. [confidence: observed, model-config docs]
 - The session effort level resolves in this order: the
-  `CLAUDE_CODE_EFFORT_LEVEL` environment variable, a level the user picks
-  in the session, the `--effort` flag, the settings files, the
-  organization default, the model default. The model defaults sit at
+  `CLAUDE_CODE_EFFORT_LEVEL` environment variable, a level the user
+  picks in the session, the `--effort` flag, the settings files, the
+  organization default, and the model default. The model defaults sit at
   `medium` for the current Claude model generations, at `xhigh` for
   Opus 4.7, and at `high` for the other listed models.
   [confidence: observed, model-config docs]
 - On the wire, Claude Code sends the level in `output_config.effort`,
   with `thinking: {"type": "adaptive", "display": "updates"}` and the
   beta capability `effort-2025-11-24`. The adaptive thinking field
-  carries no beta header of its own; the effort field pairs with its
+  carries no beta header of its own. The effort field pairs with its
   beta capability. [confidence: observed, transcript records of
   2026-12-21 request bodies and the gateway protocol docs]
 - The responses carry `usage.output_tokens_details.thinking_tokens`, so
@@ -86,8 +90,8 @@ against the docs]
 - With `CLAUDE_CODE_EFFORT_LEVEL=auto`, Claude Code sends no effort level
   at all, and the API default applies.
   [confidence: observed, model-config docs]
-- A level the active model does not support falls back to the highest
-  supported level at or below it, before the request leaves the client.
+- A level the active model does not support uses the highest supported
+  level at or below it, before the request leaves the client.
   [confidence: observed, model-config docs]
 
 This session reads `effortLevel: "high"` in the user settings file, and
@@ -97,7 +101,7 @@ outranks the settings default in the resolution order.
 
 ## The proxy path
 
-Claude Code talks to z.ai through `ANTHROPIC_BASE_URL`, and the
+Claude Code sends its requests to z.ai through `ANTHROPIC_BASE_URL`, and the
 `llm-gateway-protocol` page names the contract for exactly that shape:
 
 - Claude Code treats such a gateway as an Anthropic-format endpoint and
@@ -123,7 +127,7 @@ Claude Code talks to z.ai through `ANTHROPIC_BASE_URL`, and the
 - glm-5.3-flash accepts three reasoning effort levels: `low` ("mild
   inference" on the thinking page, "Lightweight Reasoning" on the model
   page), `high` (Enhanced Reasoning), and `max` (Deep Reasoning). The
-  default is `max`. Reasoning stays on; the model family no longer
+  default is `max`. Reasoning stays on. The model family no longer
   supports a no-think mode. [confidence: observed, GLM-5.3 and
   GLM-5.3-flash model docs]
 - On the plain API (`/api/paas/v4/chat/completions`, parameter
@@ -131,9 +135,10 @@ Claude Code talks to z.ai through `ANTHROPIC_BASE_URL`, and the
   `low`, `high`, `max` with an error. The parameter exists only on
   GLM-5.2 and above, so no model below GLM-5.2 takes an effort ladder
   at all. [confidence: observed, thinking docs]
-- On the coding plan request path, the docs describe a mapping instead
-  of a rejection: `none`, `minimal`, and `low` map to `low`; `medium` and
-  `high` map to `high`; `xhigh` and `max` map to `max`. The page does
+- On the coding plan path, the docs describe a mapping instead
+  of a rejection. The values `none`, `minimal`, and `low` map to `low`.
+  The values `medium` and `high` map to `high`. The values `xhigh` and
+  `max` map to `max`. The page does
   not name the layer the mapping sits in, and attaches no behavioral,
   validation, or quota statement to it. [confidence: observed, thinking
   docs, coding plan section]
@@ -146,10 +151,10 @@ Claude Code talks to z.ai through `ANTHROPIC_BASE_URL`, and the
 - The coding plan bills credits per request, at the standard rate in
   peak hours and at 50 percent otherwise. Peak hours are Monday to
   Friday, 14:00 to 18:00 Singapore time. The flash promotion halves
-  quota consumption from November 24 to December 24; the page names no
-  year for that window. The plan credit multiplier table shows flash
-  at 1.15 per input token, 0.28 per cached input token, and 4 per
-  output token, against 6.9, 1.7, and 24 for GLM-5.3.
+  quota consumption from November 24 to December 24. The page names no
+  year for that window. The plan credit multiplier table shows flash at
+  1.15 per input token, 0.28 per cached input token, and 4 per output
+  token. The same table shows 6.9, 1.7, and 24 for GLM-5.3.
   [confidence: observed, devpack docs]
 
 ## Probe results
@@ -187,12 +192,16 @@ Findings:
   sweep 1]
 - F2. The depth ladder replicates across rounds: `low` at 159 to 172
   thinking characters, `medium` at 210 to 276, `high` at 850 to 935,
-  `xhigh` at 1088 to 1167, `max` at 1130 to 1171. Within-level spread
-  stays near 10 percent, and the gaps between levels sit at 2 to 5
-  times that spread. [confidence: observed, sweep 2]
+  `xhigh` at 1088 to 1167, `max` at 1130 to 1171. The round-to-round
+  spread of `medium` reaches 27 percent of its midpoint. The spreads of
+  the other levels stay under 10 percent. The gap between `low` and
+  `medium` measures about one medium spread wide. The gap between
+  `medium` and `high` measures about eight medium spreads wide. The
+  separation from `high` is therefore decisive, and the separation from
+  `low` is weak. [confidence: observed, sweep 2]
 - F3. `medium` does not behave like `high`. Its thinking text runs at
-  roughly a quarter of the `high` volume, in both rounds, and closer to
-  `low` than to `high`. The documented "medium maps to high" does not
+  a quarter to a third of the `high` volume, in both rounds, and closer
+  to `low` than to `high`. The documented "medium maps to high" does not
   describe the served depth on this path. The mapping in the docs
   probably names request handling or quota accounting, not model
   behavior. [confidence: observed for the measurement, inferred for the
@@ -206,7 +215,7 @@ Findings:
   [confidence: observed for the measurement]
 - F6. The unsupported value `turbo` returned a deep answer in the
   `high` band, truncated at the 1024 token cap. An unknown level fails
-  nothing and clamps to nothing low; it behaves like a deep band,
+  nothing and clamps to nothing low. It behaves like a deep band,
   consistent with a fallback to the model default. [confidence:
   observed, one sample, sweep 1]
 - F7. The probe responses carried no
@@ -215,18 +224,20 @@ Findings:
   detail outside Claude Code. The probe measured depth through
   thinking-block characters instead. [confidence: observed]
 - F8. The credit pools moved 0 or 1 credit per small request, in both
-  pools, with no level ordering. The pool counters lag and round, and
-  the flash credit multipliers put one small request at a fraction of a
-  credit, so the sweeps cannot rank the levels by cost. The total spend
-  of both sweeps sits in the single digits of credits.
+  pools, with no level ordering. The pool counters lag and round. The
+  flash credit multipliers put one small request at a fraction of a
+  credit. The sweeps therefore cannot rank the levels by cost. The
+  total spend of both sweeps sits in the single digits of credits.
   [confidence: observed]
 - F9. The request field `thinking.type: "disabled"` comes back accepted
-  on the plan path, and the model still emits a thinking block, 103
-  characters against 128 for the adaptive baseline at the same settings.
+  on the plan path, and the model still emits a thinking block. The
+  committed third probe read 197 thinking characters for the disabled
+  request against 89 for the adaptive baseline at the same settings.
   The disable is a silent no-op for glm-5.3-flash on this path today.
   The migration notice that promises a failure for a disabled request
-  attaches to the plain API path, which this probe did not test.
-  [confidence: observed, third probe]
+  attaches to the plain API path. The probe did not test that path.
+  [confidence: observed for the probe result, derived for the notice
+  scope, results3.json]
 
 ## The mapping chain
 
@@ -253,7 +264,7 @@ Findings:
 ## Practical consequences
 
 - A session at `xhigh` and a session at `max` cost the same depth on
-  glm-5.3-flash. Pick `xhigh` when both look available; `max` buys
+  glm-5.3-flash. Pick `xhigh` when both look available. `max` buys
   nothing on this model.
 - `medium` is a real fuel-saving band on this path. It runs well below
   `high` in depth and latency, closer to `low` with more headroom than
@@ -271,7 +282,7 @@ Findings:
 - The `gates.yaml` pin `thinking: disabled` (ADR 0011) is a silent
   no-op on the plan path today. The dspy-gate requests run with
   thinking on regardless of the pin. ADR 0011's premise about flash
-  and thinking no longer describes the serving behavior; the ADR rule
+  and thinking no longer describes the serving behavior. The ADR rule
   makes a superseding ADR the remedy, not an edit.
 - The vendored Helix ladder in
   `tools/helix/helix/metacognition/ladders.py` carries the same seven
@@ -308,6 +319,9 @@ Probe artifacts:
 - `reports/2026-12-21-effort-mapping/probe_effort.py`
 - `reports/2026-12-21-effort-mapping/results.json` (sweep 1)
 - `reports/2026-12-21-effort-mapping/results2.json` (sweep 2)
+- `reports/2026-12-21-effort-mapping/results3.json` (thinking probe)
+- `reports/2026-12-21-effort-mapping/sources/evidence-extracts.md`
+  (quoted excerpts of every cited source, fetched 2026-12-21)
 
 ## Limitations
 
@@ -332,6 +346,14 @@ Probe artifacts:
 - The `turbo` case and the `thinking.type` probe carry one sample each.
   Their conclusions hold until a second sample says otherwise.
   [limitation]
+- Sweep 1 ran at the 1024 token cap, and its `high`, `max`, and `turbo`
+  rows stopped at `max_tokens`. The sweep 1 thinking counts of those
+  rows are truncated, and finding F6 compares a truncated response
+  against complete ones. [limitation]
+- The three result files come from two script revisions. `results.json`
+  predates the `run` and `captured_at` fields, and `results2.json`
+  predates `captured_at`. Only `results3.json` carries the full current
+  shape. [limitation]
 
 ## Open unknowns
 
@@ -344,7 +366,7 @@ Probe artifacts:
   level? The control lands below `max` in both rounds. Status: open.
   Next probe: pair the control with an explicit `high` and an explicit
   `max` on a harder prompt, where the bands separate wider.
-- Does an unknown effort value fall back to `max`, or to another band?
+- Does an unknown effort value resolve to `max`, or to another band?
   The `turbo` case ran deep once. Status: open. Next probe: rerun the
   `turbo` case in a sweep 2 shape with two rounds and the higher cap.
 - Does the plain API reject a `thinking.type: "disabled"` request for
