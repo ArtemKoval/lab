@@ -34,21 +34,26 @@ against the docs]
 
 1. Read the repo surfaces that carry effort logic:
    `tools/session_statusline/session_statusline.py`, its tests, its
-   README, and the archived change
+   README, the capability spec, and the archived change
    `openspec/changes/archive/2026-11-11-improve-session-statusline/`.
 2. Read the session transcripts under `~/.claude/projects/` for the
    request shape that Claude Code sends to z.ai.
 3. Read the z.ai docs pages and the Claude Code docs pages listed in the
    sources section, fetched on 2026-12-21.
-4. Run a live probe through the coding plan endpoint. The probe sends
+4. Run live probes through the coding plan endpoint. The probe sends
    one fixed request per case in the Claude Code wire shape, and reads
    the credit pools around each request. Two sweeps ran on 2026-12-21
    between 09:52 and 10:00 UTC:
    - sweep 1: eight cases at `max_tokens` 1024, one round. The cases
      add `minimal` and the unsupported value `turbo`.
    - sweep 2: six cases at `max_tokens` 4096, two rounds per case.
-   The probe script and both result files sit in
+   A third probe ran two single requests against the `thinking.type`
+   field: one with `disabled`, one adaptive baseline. The probe script
+   and both sweep result files sit in
    `reports/2026-12-21-effort-mapping/`.
+5. Three verification agents re-read the primary sources and the repo
+   after the draft. They confirmed all 22 claims with quotes and
+   returned the new facts this report folds in.
 
 ## The Claude Code side
 
@@ -66,16 +71,23 @@ against the docs]
   [confidence: observed, model-config docs]
 - On the wire, Claude Code sends the level in `output_config.effort`,
   with `thinking: {"type": "adaptive", "display": "updates"}` and the
-  beta capability `effort-2025-11-24`. [confidence: observed, transcript
-  records of 2026-12-21 request bodies]
+  beta capability `effort-2025-11-24`. The adaptive thinking field
+  carries no beta header of its own; the effort field pairs with its
+  beta capability. [confidence: observed, transcript records of
+  2026-12-21 request bodies and the gateway protocol docs]
 - The responses carry `usage.output_tokens_details.thinking_tokens`, so
   the thinking depth per request is measurable in Claude Code sessions.
-  [confidence: observed, transcript records]
+  The Agent SDK documents the field as the per-category breakdown of
+  billed output, with `thinking_tokens` its only field today.
+  [confidence: observed, transcript records and Agent SDK docs]
 - The status line payload carries `effort.level` with one of the five
   levels, and no skill, subagent, or `ultrathink` per-turn raise shows
   there. [confidence: observed, statusline docs]
 - With `CLAUDE_CODE_EFFORT_LEVEL=auto`, Claude Code sends no effort level
   at all, and the API default applies.
+  [confidence: observed, model-config docs]
+- A level the active model does not support falls back to the highest
+  supported level at or below it, before the request leaves the client.
   [confidence: observed, model-config docs]
 
 This session reads `effortLevel: "high"` in the user settings file, and
@@ -83,29 +95,61 @@ the wire records show `output_config.effort: "xhigh"`. The session level
 outranks the settings default in the resolution order.
 [confidence: observed]
 
+## The proxy path
+
+Claude Code talks to z.ai through `ANTHROPIC_BASE_URL`, and the
+`llm-gateway-protocol` page names the contract for exactly that shape:
+
+- Claude Code treats such a gateway as an Anthropic-format endpoint and
+  sends it the same beta headers and body fields it sends to Anthropic.
+  The duty to forward them sits with the gateway.
+  [confidence: observed, gateway protocol docs]
+- A model ID the gateway does not recognize still receives
+  `thinking: {"type": "adaptive"}` and the full effort ladder.
+  glm-5.3-flash is exactly such an alias. [confidence: observed,
+  gateway protocol docs]
+- From Claude Code v2.1.310, a rejection of `output_config.effort` or
+  its beta value makes Claude Code retry once without them, and omit
+  them for that model until the process exits. A rejection of the
+  `thinking.type` value makes it retry once with the other value.
+  [confidence: observed, gateway protocol docs]
+- Consequence for this lab: a z.ai-side rejection of an effort value
+  would never surface as an error. It would surface as a silent drop to
+  the API default. No rejection appeared in any probe, so the ladder
+  travels intact today. [confidence: derived]
+
 ## The z.ai side
 
-- glm-5.3-flash accepts three reasoning effort levels: `low`
-  (Lightweight Reasoning), `high` (Enhanced Reasoning), and `max`
-  (Deep Reasoning). The default is `max`. Reasoning stays on; the model
-  family no longer supports a no-think mode.
-  [confidence: observed, GLM-5.3 and GLM-5.3-flash model docs]
+- glm-5.3-flash accepts three reasoning effort levels: `low` ("mild
+  inference" on the thinking page, "Lightweight Reasoning" on the model
+  page), `high` (Enhanced Reasoning), and `max` (Deep Reasoning). The
+  default is `max`. Reasoning stays on; the model family no longer
+  supports a no-think mode. [confidence: observed, GLM-5.3 and
+  GLM-5.3-flash model docs]
 - On the plain API (`/api/paas/v4/chat/completions`, parameter
   `reasoning_effort`), the GLM-5.3 family rejects every value outside
-  `low`, `high`, `max` with an error.
-  [confidence: observed, thinking docs]
+  `low`, `high`, `max` with an error. The parameter exists only on
+  GLM-5.2 and above, so no model below GLM-5.2 takes an effort ladder
+  at all. [confidence: observed, thinking docs]
 - On the coding plan request path, the docs describe a mapping instead
   of a rejection: `none`, `minimal`, and `low` map to `low`; `medium` and
   `high` map to `high`; `xhigh` and `max` map to `max`. The page does
-  not name the layer the mapping sits in.
-  [confidence: observed, thinking docs, coding plan section]
+  not name the layer the mapping sits in, and attaches no behavioral,
+  validation, or quota statement to it. [confidence: observed, thinking
+  docs, coding plan section]
 - GLM-5.2 behaves differently. It accepts all seven levels and maps
   them itself: `none` and `minimal` stop thinking, `low` and `medium`
   map to `high`, `xhigh` maps to `max`. [confidence: observed]
+- glm-5.4 sits under the same coding plan map as GLM-5.3-flash on the
+  same page. The release notes carry no glm-5.4 entry yet.
+  [confidence: observed, thinking docs and release notes]
 - The coding plan bills credits per request, at the standard rate in
   peak hours and at 50 percent otherwise. Peak hours are Monday to
-  Friday, 14:00 to 18:00 Singapore time. A promotion halves the flash
-  rate again from November 24 to December 24, 2026.
+  Friday, 14:00 to 18:00 Singapore time. The flash promotion halves
+  quota consumption from November 24 to December 24; the page names no
+  year for that window. The plan credit multiplier table shows flash
+  at 1.15 per input token, 0.28 per cached input token, and 4 per
+  output token, against 6.9, 1.7, and 24 for GLM-5.3.
   [confidence: observed, devpack docs]
 
 ## Probe results
@@ -171,28 +215,40 @@ Findings:
   detail outside Claude Code. The probe measured depth through
   thinking-block characters instead. [confidence: observed]
 - F8. The credit pools moved 0 or 1 credit per small request, in both
-  pools, with no level ordering. The pool counters lag and round, so
-  the sweeps cannot rank the levels by cost. The total spend of both
-  sweeps sits in the single digits of credits.
+  pools, with no level ordering. The pool counters lag and round, and
+  the flash credit multipliers put one small request at a fraction of a
+  credit, so the sweeps cannot rank the levels by cost. The total spend
+  of both sweeps sits in the single digits of credits.
   [confidence: observed]
+- F9. The request field `thinking.type: "disabled"` comes back accepted
+  on the plan path, and the model still emits a thinking block, 103
+  characters against 128 for the adaptive baseline at the same settings.
+  The disable is a silent no-op for glm-5.3-flash on this path today.
+  The migration notice that promises a failure for a disabled request
+  attaches to the plain API path, which this probe did not test.
+  [confidence: observed, third probe]
 
 ## The mapping chain
 
 1. Claude Code resolves one of five session levels and sends it as
    `output_config.effort`. [confidence: observed]
-2. The coding plan gateway accepts every value without an error.
+2. The gateway contract makes the forwarding duty the gateway's, and
+   Claude Code silently drops the field only on a rejection. No
+   rejection occurs on this path. [confidence: observed and derived]
+3. The coding plan gateway accepts every value without an error.
    [confidence: observed, probe]
-3. The served depth follows the ladder `low`, then `medium`, then
+4. The served depth follows the ladder `low`, then `medium`, then
    `high`, then `xhigh` and `max` together. [confidence: observed]
-4. The documented map matches that ladder for `low`, `high`, `xhigh`,
+5. The documented map matches that ladder for `low`, `high`, `xhigh`,
    and `max`, and mismatches it for `medium`, where the docs promise
    the `high` band and the model runs a distinct band near `low`.
    [confidence: derived]
-5. The repo table `CODING_PLAN_EFFORT` in
+6. The repo table `CODING_PLAN_EFFORT` in
    `tools/session_statusline/session_statusline.py` mirrors the
-   documented map, so the status line names the plan band, not the
-   measured depth. Its display contract is the docs, and the docs and
-   the served depth disagree for `medium`. [confidence: observed]
+   documented map, the capability spec pins the same rows, and 14 tests
+   hold them. The status line names the plan band, not the measured
+   depth. Its display contract is the docs, and the docs and the served
+   depth disagree for `medium`. [confidence: observed]
 
 ## Practical consequences
 
@@ -210,7 +266,19 @@ Findings:
   `medium` it names a band the served model does not run. The table is
   display-only, nothing in the harness branches on it. A candidate
   follow-up annotates the `medium` row or cites the probe in the
-  README limits section.
+  README limits section. The change would touch the capability spec
+  and its 14 pinned tests, since the spec carries the same rows.
+- The `gates.yaml` pin `thinking: disabled` (ADR 0011) is a silent
+  no-op on the plan path today. The dspy-gate requests run with
+  thinking on regardless of the pin. ADR 0011's premise about flash
+  and thinking no longer describes the serving behavior; the ADR rule
+  makes a superseding ADR the remedy, not an edit.
+- The vendored Helix ladder in
+  `tools/helix/helix/metacognition/ladders.py` carries the same seven
+  rungs and sends `reasoning_effort` downstream, and
+  `tools/helix/helix/eval/effort.py` already implements an effort sweep
+  harness. A future re-run of this research on another GLM model can
+  reuse that harness instead of the report probe.
 
 ## Sources
 
@@ -220,11 +288,19 @@ Fetched on 2026-12-21:
 - z.ai GLM-5.3 model page: docs.z.ai/guides/llm/glm-5.3
 - z.ai GLM-5.3-flash model page: docs.z.ai/guides/vlm/glm-5.3-flash
 - z.ai devpack overview: docs.z.ai/devpack/overview
+- z.ai release notes: docs.z.ai/release-notes/new-released
+- z.ai GLM-5.4 model page: docs.z.ai/guides/llm/glm-5.4
 - Claude Code model config: code.claude.com/docs/en/model-config
 - Claude Code status line: code.claude.com/docs/en/statusline
+- Claude Code gateway protocol: code.claude.com/docs/en/llm-gateway-protocol
+- Claude Code Agent SDK Usage type: code.claude.com/docs/en/agent-sdk/typescript
 - Session transcripts under `~/.claude/projects/-Users-art-Documents-git-lab/`
 - `tools/session_statusline/session_statusline.py`, `CODING_PLAN_EFFORT`
+- `openspec/specs/session-statusline/spec.md`
 - `openspec/changes/archive/2026-11-11-improve-session-statusline/`
+- `adr/0011-pin-glm-5-3-flash-on-every-role.md`, `tools/dspy_gate/gates.yaml`
+- `tools/helix/helix/metacognition/ladders.py`,
+  `tools/helix/helix/eval/effort.py`
 - Handover issue 214 in this repository
 
 Probe artifacts:
@@ -253,6 +329,9 @@ Probe artifacts:
   transcript records show. Claude Code may also send it as a header.
   The missing `thinking_tokens` field suggests the gateway reads
   headers the probe did not send. [limitation]
+- The `turbo` case and the `thinking.type` probe carry one sample each.
+  Their conclusions hold until a second sample says otherwise.
+  [limitation]
 
 ## Open unknowns
 
@@ -268,6 +347,12 @@ Probe artifacts:
 - Does an unknown effort value fall back to `max`, or to another band?
   The `turbo` case ran deep once. Status: open. Next probe: rerun the
   `turbo` case in a sweep 2 shape with two rounds and the higher cap.
+- Does the plain API reject a `thinking.type: "disabled"` request for
+  GLM-5.3-family models, as the migration notice promises? The probe
+  tested the plan path only, where the disable is a silent no-op.
+  Status: open. Next probe: one request to
+  `api/paas/v4/chat/completions` with a pay-as-you-go key. The coding
+  plan key cannot serve that path, so the probe waits for such a key.
 - Does the depth band shape hold on a second prompt? Status: open.
   Same probe as the first unknown.
 - Do the credit pools price the levels differently at a scale the
