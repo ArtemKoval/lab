@@ -1,0 +1,261 @@
+{
+  "spend": true,
+  "cases": [
+    {
+      "label": "control-no-effort",
+      "effort_sent": null,
+      "status": "ok",
+      "echoed_model": "glm-5.3-flash",
+      "stop_reason": "end_turn",
+      "latency_seconds": 8.085,
+      "usage": {
+        "input_tokens": 54,
+        "output_tokens": 832,
+        "cache_read_input_tokens": 0,
+        "server_tool_use": {
+          "web_search_requests": 0
+        },
+        "service_tier": "standard"
+      },
+      "thinking": {
+        "thinking_blocks": 1,
+        "thinking_chars": 876
+      },
+      "error": null,
+      "pools": [
+        {
+          "type": "CREDIT_LIMIT",
+          "delta": 0
+        },
+        {
+          "type": "CREDIT_LIMIT",
+          "delta": 0
+        }
+      ]
+    },
+    {
+      "label": "low",
+      "effort_sent": "low",
+      "status": "ok",
+      "echoed_model": "glm-5.3-flash",
+      "stop_reason": "end_turn",
+      "latency_seconds": 6.624,
+      "usage": {
+        "input_tokens": 54,
+        "output_tokens": 370,
+        "cache_read_input_tokens": 0,
+        "server_tool_use": {
+          "web_search_requests": 0
+        },
+        "service_tier": "standard"
+      },
+      "thinking": {
+        "thinking_blocks": 1,
+        "thinking_chars": 249
+      },
+      "error": null,
+      "pools": [
+        {
+          "type": "CREDIT_LIMIT",
+          "delta": 0
+        },
+        {
+          "type": "CREDIT_LIMIT",
+          "delta": 0
+        }
+      ]
+    },
+    {
+      "label": "medium",
+      "effort_sent": "medium",
+      "status": "ok",
+      "echoed_model": "glm-5.3-flash",
+      "stop_reason": "end_turn",
+      "latency_seconds": 9.939,
+      "usage": {
+        "input_tokens": 54,
+        "output_tokens": 596,
+        "cache_read_input_tokens": 0,
+        "server_tool_use": {
+          "web_search_requests": 0
+        },
+        "service_tier": "standard"
+      },
+      "thinking": {
+        "thinking_blocks": 1,
+        "thinking_chars": 407
+      },
+      "error": null,
+      "pools": [
+        {
+          "type": "CREDIT_LIMIT",
+          "delta": 0
+        },
+        {
+          "type": "CREDIT_LIMIT",
+          "delta": 0
+        }
+      ]
+    },
+    {
+      "label": "high",
+      "effort_sent": "high",
+      "status": "ok",
+      "echoed_model": "glm-5.3-flash",
+      "stop_reason": "max_tokens",
+      "latency_seconds": 14.784,
+      "usage": {
+        "input_tokens": 54,
+        "output_tokens": 1024,
+        "cache_read_input_tokens": 0,
+        "server_tool_use": {
+          "web_search_requests": 0
+        },
+        "service_tier": "standard"
+      },
+      "thinking": {
+        "thinking_blocks": 1,
+        "thinking_chars": 1192
+      },
+      "error": null,
+      "pools": [
+        {
+          "type": "CREDIT_LIMIT",
+          "delta": 1
+        },
+        {
+          "type": "CREDIT_LIMIT",
+          "delta": 1
+        }
+      ]
+    },
+    {
+      "label": "xhigh",
+      "effort_sent": "xhigh",
+      "status": "ok",
+      "echoed_model": "glm-5.3-flash",
+      "stop_reason": "end_turn",
+      "latency_seconds": 10.035,
+      "usage": {
+        "input_tokens": 54,
+        "output_tokens": 951,
+        "cache_read_input_tokens": 0,
+        "server_tool_use": {
+          "web_search_requests": 0
+        },
+        "service_tier": "standard"
+      },
+      "thinking": {
+        "thinking_blocks": 1,
+        "thinking_chars": 1014
+      },
+      "error": null,
+      "pools": [
+        {
+          "type": "CREDIT_LIMIT",
+          "delta": 0
+        },
+        {
+          "type": "CREDIT_LIMIT",
+          "delta": 0
+        }
+      ]
+    },
+    {
+      "label": "max",
+      "effort_sent": "max",
+      "status": "ok",
+      "echoed_model": "glm-5.3-flash",
+      "stop_reason": "max_tokens",
+      "latency_seconds": 13.826,
+      "usage": {
+        "input_tokens": 54,
+        "output_tokens": 1024,
+        "cache_read_input_tokens": 0,
+        "server_tool_use": {
+          "web_search_requests": 0
+        },
+        "service_tier": "standard"
+      },
+      "thinking": {
+        "thinking_blocks": 1,
+        "thinking_chars": 1546
+      },
+      "error": null,
+      "pools": [
+        {
+          "type": "CREDIT_LIMIT",
+          "delta": 0
+        },
+        {
+          "type": "CREDIT_LIMIT",
+          "delta": 1
+        }
+      ]
+    },
+    {
+      "label": "minimal",
+      "effort_sent": "minimal",
+      "status": "ok",
+      "echoed_model": "glm-5.3-flash",
+      "stop_reason": "end_turn",
+      "latency_seconds": 6.009,
+      "usage": {
+        "input_tokens": 54,
+        "output_tokens": 517,
+        "cache_read_input_tokens": 0,
+        "server_tool_use": {
+          "web_search_requests": 0
+        },
+        "service_tier": "standard"
+      },
+      "thinking": {
+        "thinking_blocks": 1,
+        "thinking_chars": 111
+      },
+      "error": null,
+      "pools": [
+        {
+          "type": "CREDIT_LIMIT",
+          "delta": 1
+        },
+        {
+          "type": "CREDIT_LIMIT",
+          "delta": 0
+        }
+      ]
+    },
+    {
+      "label": "invalid-turbo",
+      "effort_sent": "turbo",
+      "status": "ok",
+      "echoed_model": "glm-5.3-flash",
+      "stop_reason": "max_tokens",
+      "latency_seconds": 15.165,
+      "usage": {
+        "input_tokens": 54,
+        "output_tokens": 1024,
+        "cache_read_input_tokens": 0,
+        "server_tool_use": {
+          "web_search_requests": 0
+        },
+        "service_tier": "standard"
+      },
+      "thinking": {
+        "thinking_blocks": 1,
+        "thinking_chars": 1145
+      },
+      "error": null,
+      "pools": [
+        {
+          "type": "CREDIT_LIMIT",
+          "delta": 0
+        },
+        {
+          "type": "CREDIT_LIMIT",
+          "delta": 0
+        }
+      ]
+    }
+  ]
+}
