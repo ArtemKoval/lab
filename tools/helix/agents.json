@@ -1,6 +1,10 @@
 {
   "example": {
-    "domain": "example",
-    "assets_dir": "tools/helix/lab_agents/example"
+    "assets_dir": "tools/helix/lab_agents/example",
+    "domain": "example"
+  },
+  "zai-routing-audit": {
+    "assets_dir": "tools/helix/lab_agents/zai-routing-audit",
+    "domain": "zai-routing-audit"
   }
 }
