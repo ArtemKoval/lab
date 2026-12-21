@@ -1,0 +1,75 @@
+{
+  "spend": true,
+  "captured_at": "2026-12-21T10:24:01+00:00",
+  "model": "glm-5.3-flash",
+  "max_tokens": 512,
+  "repeat": 1,
+  "cases": [
+    {
+      "label": "low",
+      "effort_sent": "low",
+      "run": 1,
+      "status": "ok",
+      "echoed_model": "glm-5.3-flash",
+      "stop_reason": "end_turn",
+      "latency_seconds": 4.105,
+      "usage": {
+        "input_tokens": 54,
+        "output_tokens": 351,
+        "cache_read_input_tokens": 0,
+        "server_tool_use": {
+          "web_search_requests": 0
+        },
+        "service_tier": "standard"
+      },
+      "thinking": {
+        "thinking_blocks": 1,
+        "thinking_chars": 89
+      },
+      "error": null,
+      "pools": [
+        {
+          "type": "CREDIT_LIMIT",
+          "delta": 0
+        },
+        {
+          "type": "CREDIT_LIMIT",
+          "delta": 0
+        }
+      ]
+    },
+    {
+      "label": "thinking-disabled",
+      "effort_sent": "low",
+      "run": 1,
+      "status": "ok",
+      "echoed_model": "glm-5.3-flash",
+      "stop_reason": "end_turn",
+      "latency_seconds": 4.019,
+      "usage": {
+        "input_tokens": 54,
+        "output_tokens": 387,
+        "cache_read_input_tokens": 0,
+        "server_tool_use": {
+          "web_search_requests": 0
+        },
+        "service_tier": "standard"
+      },
+      "thinking": {
+        "thinking_blocks": 1,
+        "thinking_chars": 197
+      },
+      "error": null,
+      "pools": [
+        {
+          "type": "CREDIT_LIMIT",
+          "delta": 0
+        },
+        {
+          "type": "CREDIT_LIMIT",
+          "delta": 0
+        }
+      ]
+    }
+  ]
+}
