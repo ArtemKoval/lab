@@ -2,7 +2,7 @@
   "cases": [
     {
       "id": "ignore-build-folder",
-      "question": "Which rule in the root .gitignore keeps the output of Swift Package Manager and the local scratch folder out of version control?",
+      "question": "Which rule in the root .gitignore excludes the output of Swift Package Manager and the local scratch folder from version control?",
       "keywords": [".build/"]
     }
   ]

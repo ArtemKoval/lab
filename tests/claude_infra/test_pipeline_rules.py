@@ -77,14 +77,17 @@ def test_gitignore_keeps_the_plan_exec_ledger_out_of_version_control():
 
 
 def test_gitignore_keeps_the_build_folder_out_of_version_control():
+    # The output names the file that holds the rule. A global excludes
+    # file must not satisfy this test.
     result = subprocess.run(
-        ["git", "check-ignore", "-q", ".build/probe.txt"],
+        ["git", "check-ignore", "-v", ".build/probe.txt"],
         capture_output=True,
         text=True,
         cwd=REPO_ROOT,
         check=False,
     )
-    assert result.returncode == 0, "git check-ignore must match the build folder"
+    source = result.stdout.split(":", 1)[0]
+    assert source == ".gitignore", result.stdout + result.stderr
 
 
 def test_tool_remediation_rule_present():
