@@ -172,6 +172,9 @@ target/
 W/
 W3/
 
+# Swift Package Manager build output and local scratch
+.build/
+
 # A tool-local uv lock, regenerated whenever uv runs inside the tool.
 tools/spec_ste_check/uv.lock
 

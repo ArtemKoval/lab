@@ -3,6 +3,10 @@
     "assets_dir": "tools/helix/lab_agents/example",
     "domain": "example"
   },
+  "repo-hygiene": {
+    "assets_dir": "tools/helix/lab_agents/repo-hygiene",
+    "domain": "repo-hygiene"
+  },
   "zai-routing-audit": {
     "assets_dir": "tools/helix/lab_agents/zai-routing-audit",
     "domain": "zai-routing-audit"

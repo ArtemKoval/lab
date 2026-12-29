@@ -2,6 +2,7 @@
 the absence of the stale no-hooks claims."""
 
 import re
+import subprocess
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -73,6 +74,17 @@ def test_apply_skill_carries_the_plan_exec_section():
 def test_gitignore_keeps_the_plan_exec_ledger_out_of_version_control():
     gitignore = (REPO_ROOT / ".gitignore").read_text(encoding="utf-8")
     assert ".plan_exec/" in gitignore
+
+
+def test_gitignore_keeps_the_build_folder_out_of_version_control():
+    result = subprocess.run(
+        ["git", "check-ignore", "-q", ".build/probe.txt"],
+        capture_output=True,
+        text=True,
+        cwd=REPO_ROOT,
+        check=False,
+    )
+    assert result.returncode == 0, "git check-ignore must match the build folder"
 
 
 def test_tool_remediation_rule_present():
