@@ -172,7 +172,7 @@ target/
 W/
 W3/
 
-# Swift Package Manager build output and local scratch
+# Build output of Swift Package Manager and local scratch
 .build/
 
 # A tool-local uv lock, regenerated whenever uv runs inside the tool.
